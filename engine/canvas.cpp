@@ -1,4 +1,5 @@
 #include "canvas.hpp"
+#include "ui_text.hpp"
 
 #include <algorithm>
 #include <array>
@@ -24,6 +25,12 @@ void Canvas::begin(Rect surface) {
 }
 
 bool Canvas::quad(Rect bounds, Color tint, Rect clip, Texture texture) {
+    const Rect uv = texture == Texture::testPattern ? Rect{2.0f / atlasWidth, 0, 2.0f / atlasWidth, 2.0f / atlasHeight}
+                                                    : Rect{0.5f / atlasWidth, 0.5f / atlasHeight, 0, 0};
+    return image(bounds, tint, clip, uv);
+}
+
+bool Canvas::image(Rect bounds, Color tint, Rect clip, Rect uv) {
     if (!usable(surface_) || !usable(bounds) || !usable(clip) || vertices_.size() == maxVertices) {
         return false;
     }
@@ -35,8 +42,6 @@ bool Canvas::quad(Rect bounds, Color tint, Rect clip, Texture texture) {
         return false;
     }
 
-    // The white texel uses its center. The test image occupies the right half of the 4×2 atlas.
-    const Rect uv = texture == Texture::testPattern ? Rect{0.5f, 0, 0.5f, 1} : Rect{0.125f, 0.25f, 0, 0};
     const auto vertex = [&](float x, float y) {
         return Vertex{(x - surface_.x) * 2 / surface_.width - 1,
                       (y - surface_.y) * 2 / surface_.height - 1,

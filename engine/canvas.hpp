@@ -29,6 +29,7 @@ public:
     Canvas();
     void begin(Rect surface);
     [[nodiscard]] bool quad(Rect bounds, Color linearTint, Rect clip, Texture texture = Texture::solid);
+    [[nodiscard]] bool image(Rect bounds, Color linearTint, Rect clip, Rect uv);
     [[nodiscard]] std::span<const Vertex> vertices() const noexcept { return vertices_; }
 
 private:

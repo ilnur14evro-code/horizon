@@ -41,10 +41,7 @@ void VulkanRenderer::destroyCanvasBuffer(CanvasBuffer& buffer) noexcept {
 }
 
 void VulkanRenderer::createCanvasResources() {
-    constexpr std::array<std::uint8_t, 4 * 2 * 4> pixels{
-        255,255,255,255, 255,255,255,255, 185,154,112,255, 226,224,218,180,
-        255,255,255,255, 255,255,255,255, 226,224,218,180, 185,154,112,255,
-    };
+    const auto pixels = ui::createTechnicalAtlas();
     createCanvasBuffer(atlasUpload_, pixels.size(), VK_BUFFER_USAGE_TRANSFER_SRC_BIT);
     std::memcpy(atlasUpload_.mapped, pixels.data(), pixels.size());
     for (auto& frame : frames_) {
@@ -54,7 +51,7 @@ void VulkanRenderer::createCanvasResources() {
     auto image = info<VkImageCreateInfo>(VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO);
     image.imageType = VK_IMAGE_TYPE_2D;
     image.format = VK_FORMAT_R8G8B8A8_SRGB;
-    image.extent = {4, 2, 1};
+    image.extent = {ui::atlasWidth, ui::atlasHeight, 1};
     image.mipLevels = image.arrayLayers = 1;
     image.samples = VK_SAMPLE_COUNT_1_BIT;
     image.tiling = VK_IMAGE_TILING_OPTIMAL;
@@ -213,7 +210,7 @@ void VulkanRenderer::uploadCanvasAtlas(VkCommandBuffer commands) {
         0, 0, nullptr, 0, nullptr, 1, &barrier);
     VkBufferImageCopy copy{};
     copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
-    copy.imageExtent = {4, 2, 1};
+    copy.imageExtent = {ui::atlasWidth, ui::atlasHeight, 1};
     dev_.vkCmdCopyBufferToImage(commands, atlasUpload_.handle, atlas_, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
     barrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
     barrier.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
@@ -229,12 +226,14 @@ void VulkanRenderer::recordCanvas(Frame& frame) {
     const float h = static_cast<float>(extent_.height);
     const ui::Rect surface{0, 0, w, h};
     canvas_.begin(surface);
-    (void)canvas_.quad({w * 0.18f, h * 0.25f, w * 0.64f, h * 0.5f}, {0.06f, 0.08f, 0.10f, 1}, surface);
-    (void)canvas_.quad({w * 0.27f, h * 0.42f, w * 0.46f, h * 0.16f}, {0.68f, 0.50f, 0.32f, 0.55f}, surface);
-    (void)canvas_.quad({w * 0.45f, h * 0.36f, w * 0.25f, h * 0.28f}, {1, 1, 1, 0.9f},
-                       {w * 0.41f, h * 0.38f, w * 0.23f, h * 0.24f}, ui::Texture::testPattern);
+    if (hooks_.paint) {
+        hooks_.paint(hooks_.canvasContext, canvas_, surface);
+    }
     const auto vertices = canvas_.vertices();
     const VkDeviceSize offset = 0;
+    if (vertices.empty()) {
+        return;
+    }
     std::memcpy(frame.vertices.mapped, vertices.data(), vertices.size_bytes());
 
     const VkViewport viewport{0, 0, w, h, 0, 1};

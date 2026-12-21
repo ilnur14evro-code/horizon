@@ -1,5 +1,7 @@
 #define VK_USE_PLATFORM_WIN32_KHR
 #include <windows.h>
+#include <windowsx.h>
+#include "ui_screen.hpp"
 #include "vulkan_renderer.hpp"
 
 #include <algorithm>
@@ -46,6 +48,7 @@ VkExtent2D extent(void* window) noexcept {
 
 struct WindowState {
     horizon::Engine& engine;
+    horizon::app::UiScreen& ui;
     bool minimized = false;
     bool focus = true;
 };
@@ -60,8 +63,62 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     if (!state) {
         return DefWindowProcW(window, message, wParam, lParam);
     }
+    using horizon::ui::EventKind;
+    const auto mouse = [&](EventKind kind) {
+        state->ui.event({kind, 0, static_cast<float>(GET_X_LPARAM(lParam)), static_cast<float>(GET_Y_LPARAM(lParam))});
+    };
     switch (message) {
+    case WM_MOUSEMOVE: {
+        TRACKMOUSEEVENT tracking{sizeof(TRACKMOUSEEVENT), TME_LEAVE, window, 0};
+        TrackMouseEvent(&tracking);
+        mouse(EventKind::move);
+        return 0;
+    }
+    case WM_MOUSELEAVE:
+        state->ui.event({EventKind::move, 0, -1, -1});
+        return 0;
+    case WM_LBUTTONDOWN:
+        SetCapture(window);
+        mouse(EventKind::down);
+        return 0;
+    case WM_LBUTTONUP:
+        mouse(EventKind::up);
+        if (GetCapture() == window) {
+            ReleaseCapture();
+        }
+        return 0;
+    case WM_MOUSEWHEEL: {
+        POINT p{GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
+        if (ScreenToClient(window, &p)) {
+            state->ui.event({EventKind::scroll, 0, static_cast<float>(p.x), static_cast<float>(p.y), false,
+                            static_cast<float>(GET_WHEEL_DELTA_WPARAM(wParam)) / WHEEL_DELTA});
+        }
+        return 0;
+    }
+    case WM_CAPTURECHANGED:
+    case WM_CANCELMODE:
+    case WM_KILLFOCUS:
+        state->ui.event({EventKind::cancel});
+        if (GetCapture() == window) {
+            ReleaseCapture();
+        }
+        return 0;
+    case WM_KEYDOWN:
+        if ((lParam & (1LL << 30)) == 0) {
+            switch (wParam) {
+            case VK_TAB: state->ui.event({GetKeyState(VK_SHIFT) < 0 ? EventKind::previous : EventKind::next}); return 0;
+            case VK_UP: state->ui.event({EventKind::previous}); return 0;
+            case VK_DOWN: state->ui.event({EventKind::next}); return 0;
+            case VK_SPACE:
+            case VK_RETURN: state->ui.event({EventKind::activate}); return 0;
+            case VK_ESCAPE: state->ui.event({EventKind::back}); return 0;
+            default: break;
+            }
+        }
+        return DefWindowProcW(window, message, wParam, lParam);
+
     case WM_SIZE:
+        state->ui.event({EventKind::cancel});
         state->minimized = wParam == SIZE_MINIMIZED;
         state->engine.setActive(state->focus && !state->minimized);
         if (!state->minimized) {
@@ -70,9 +127,13 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
         return 0;
     case WM_ACTIVATEAPP:
         state->focus = wParam != 0;
+        if (!state->focus) {
+            state->ui.event({EventKind::cancel});
+        }
         state->engine.setActive(state->focus && !state->minimized);
         return 0;
     case WM_DPICHANGED: {
+        state->ui.metrics(static_cast<float>(HIWORD(wParam)) / 96.0f, {});
         const auto* rect = reinterpret_cast<const RECT*>(lParam);
         SetWindowPos(window, nullptr, rect->left, rect->top, rect->right - rect->left, rect->bottom - rect->top,
                      SWP_NOZORDER | SWP_NOACTIVATE);
@@ -132,9 +193,11 @@ int eventLoop(horizon::Engine& engine) {
 
 int run(HINSTANCE instance, int show) {
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
-    auto renderer = horizon::createVulkanRenderer({VK_KHR_WIN32_SURFACE_EXTENSION_NAME, surface, extent}, log);
+    horizon::app::UiScreen ui;
+    auto renderer = horizon::createVulkanRenderer(
+        {VK_KHR_WIN32_SURFACE_EXTENSION_NAME, surface, extent, &ui, horizon::app::UiScreen::render}, log);
     horizon::Engine engine(*renderer, log);
-    WindowState state{engine};
+    WindowState state{engine, ui};
 
     WNDCLASSEXW description{};
     description.cbSize = sizeof(description);
@@ -160,6 +223,7 @@ int run(HINSTANCE instance, int show) {
         return 1;
     }
 
+    ui.metrics(static_cast<float>(GetDpiForWindow(window)) / 96.0f, {});
     engine.setWindow(window);
     ShowWindow(window, show);
     engine.setActive(!state.minimized && state.focus);
