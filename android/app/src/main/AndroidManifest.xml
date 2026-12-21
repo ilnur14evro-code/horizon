@@ -4,8 +4,8 @@
     <application android:label="HORIZON" android:theme="@style/HorizonTheme"
                  android:allowBackup="false" android:enableOnBackInvokedCallback="false">
         <activity android:name=".HorizonActivity" android:exported="true"
-                  android:screenOrientation="landscape"
-                  android:configChanges="orientation|screenSize|keyboardHidden">
+                  android:screenOrientation="sensorLandscape"
+                  android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
             <meta-data android:name="android.app.lib_name" android:value="horizon" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

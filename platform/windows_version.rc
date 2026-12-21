@@ -1,8 +1,9 @@
 #include <winver.h>
+#include "horizon_version.h"
 
 1 VERSIONINFO
-FILEVERSION 0,0,1,0
-PRODUCTVERSION 0,0,1,0
+FILEVERSION HORIZON_VERSION_WINDOWS
+PRODUCTVERSION HORIZON_VERSION_WINDOWS
 FILEFLAGSMASK 0x3fL
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
@@ -12,9 +13,9 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "FileDescription", "HORIZON Engine\0"
-            VALUE "FileVersion", "0.0.1\0"
+            VALUE "FileVersion", HORIZON_VERSION_STRING
             VALUE "ProductName", "HORIZON\0"
-            VALUE "ProductVersion", "0.0.1\0"
+            VALUE "ProductVersion", HORIZON_VERSION_STRING
         END
     END
     BLOCK "VarFileInfo"

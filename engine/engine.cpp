@@ -1,4 +1,5 @@
 #include "engine.hpp"
+#include "horizon_version.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -7,7 +8,7 @@
 namespace horizon {
 
 Engine::Engine(RenderBackend& renderer, Log log) noexcept : renderer_(renderer), log_(log) {
-    log_(LogLevel::info, "HORIZON Engine 0.0.1 initialized");
+    log_(LogLevel::info, "HORIZON Engine " HORIZON_VERSION_STRING " initialized");
 }
 
 Engine::~Engine() {
@@ -21,6 +22,7 @@ void Engine::setWindow(void* window) noexcept {
     }
     renderer_.setWindow(window);
     window_ = window;
+    failed_ = false;
     firstFrame_ = true;
     lastSubmission_ = {};
     measuredFrames_ = 0;

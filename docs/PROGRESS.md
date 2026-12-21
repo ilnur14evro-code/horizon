@@ -23,3 +23,10 @@ ENG-001 проверяется по наличию документов, отн�
 - [GitHub Actions](https://github.com/ilnur14evro-code/horizon/actions/runs/50784710579) для `33f46a1` завершился успешно. Android ARM64 собран Gradle и прошёл проверку ZIP, debug-подписи, application ID, API 29, ABI и выравнивания. Windows собран MSVC x64, CTest прошёл, EXE проверен и извлечён из ZIP без изменений. Portable CTest на Linux прошёл.
 - Артефакты запуска — [HORIZON-Android-arm64-debug.apk](https://github.com/ilnur14evro-code/horizon/actions/runs/50784710579/artifacts/17431266043) и [HORIZON-Windows-x64.zip](https://github.com/ilnur14evro-code/horizon/actions/runs/50784710579/artifacts/17430219565).
 - Владелец подтвердил успешный запуск APK на физическом смартфоне. Запуск на физическом ПК ожидается. Подтверждение Android относится к запуску, полный чек-лист жизненного цикла остаётся открытым до подтверждения. [TEST_BUILD.md](TEST_BUILD.md).
+
+
+### Проверки после ревью ENG-002
+
+- Windows передаёт `WM_NCCREATE` стандартной оконной процедуре после записи указателя на состояние. Validation запрашивается только в Debug. Android поддерживает обе альбомные ориентации и рисование у выреза. Версия приложения берётся из [VERSION](../VERSION).
+- После установки нового окна Engine снова допускает рендеринг. Замена swapchain передаёт старый handle в Vulkan и ожидает только задействованные fences при наличии расширения. Базовый путь Vulkan 1.1 ожидает idle при смене swapchain и завершении.
+- Для CI добавлены ASan/UBSan, MSVC `/analyze`, тест параметров swapchain, проверка SHA-256 Gradle Wrapper JAR и проверка локальных ссылок в Markdown. Физические проверки заголовка Windows, смены ориентации Android и пересоздания Vulkan swapchain описаны в [протоколе](TEST_BUILD.md) и остаются открыты.

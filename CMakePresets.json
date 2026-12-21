@@ -13,11 +13,7 @@
       "name": "windows-x64",
       "generator": "Visual Studio 17 2022",
       "architecture": "x64",
-      "binaryDir": "${sourceDir}/out/windows-x64",
-      "cacheVariables": {
-        "CMAKE_SYSTEM_VERSION": "10.0.26100.0"
-      },
-      "toolset": "v143"
+      "binaryDir": "${sourceDir}/out/windows-x64"
     }
   ],
   "buildPresets": [
