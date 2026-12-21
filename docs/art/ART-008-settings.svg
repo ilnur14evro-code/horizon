@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="425" viewBox="0 0 1040 425" role="img" aria-labelledby="title">
+<title id="title">Два представления параметров</title><rect x="0" y="0" width="1040" height="425" fill="#111416" stroke="none" opacity="1"/>
+<text x="28" y="42" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="26" text-anchor="start">Настройки</text>
+<text x="28" y="82" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">A · Постоянный список разделов</text>
+<text x="542" y="82" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">B · Сворачиваемый список</text>
+<rect x="28" y="102" width="478" height="298" fill="#191D20" stroke="#474E52" opacity="1"/>
+<rect x="542" y="102" width="470" height="298" fill="#191D20" stroke="#474E52" opacity="1"/>
+<rect x="42" y="121" width="140" height="42" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="54" y="147" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Интерфейс</text>
+<text x="170" y="147" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end"></text>
+<rect x="42" y="169" width="140" height="42" fill="#343334" stroke="#B99A70" opacity="1"/>
+<text x="54" y="195" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Графика</text>
+<text x="170" y="195" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end"></text>
+<rect x="42" y="217" width="140" height="42" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="54" y="243" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Звук</text>
+<text x="170" y="243" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end"></text>
+<rect x="42" y="265" width="140" height="42" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="54" y="291" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Управление</text>
+<text x="170" y="291" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end"></text>
+<rect x="198" y="121" width="294" height="42" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="210" y="147" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Масштаб</text>
+<text x="480" y="147" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end">100%</text>
+<rect x="198" y="169" width="294" height="42" fill="#343334" stroke="#B99A70" opacity="1"/>
+<text x="210" y="195" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Текст</text>
+<text x="480" y="195" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end">125%</text>
+<rect x="198" y="217" width="294" height="42" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="210" y="243" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Движение</text>
+<text x="480" y="243" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end">Меньше</text>
+<rect x="556" y="121" width="442" height="42" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="568" y="147" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Раздел</text>
+<text x="986" y="147" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end">Интерфейс ▾</text>
+<rect x="556" y="169" width="442" height="42" fill="#343334" stroke="#B99A70" opacity="1"/>
+<text x="568" y="195" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Масштаб</text>
+<text x="986" y="195" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end">100%</text>
+<rect x="556" y="217" width="442" height="42" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="568" y="243" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Текст</text>
+<text x="986" y="243" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end">125%</text>
+<rect x="556" y="265" width="442" height="42" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="568" y="291" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Движение</text>
+<text x="986" y="291" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end">Меньше</text>
+<text x="198" y="347" fill="#B99A70" font-family="system-ui,sans-serif" font-size="13" text-anchor="start">Есть изменения</text>
+<text x="556" y="347" fill="#B99A70" font-family="system-ui,sans-serif" font-size="13" text-anchor="start">Есть изменения</text>
+<text x="198" y="375" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">По умолчанию     Применить</text>
+<text x="556" y="375" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">По умолчанию     Применить</text>
+</svg>
