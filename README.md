@@ -1,4 +1,4 @@
-# HORIZON Engine
+# HORIZON / HORIZON Engine
 
 Собственный 3D-движок для одиночного PvE extraction FPS. Общий код C++20 и Vulkan для Android ARM64 и Windows x86-64. Состояние проекта и следующий этап указаны в [PROGRESS.md](docs/PROGRESS.md).
 
@@ -13,6 +13,7 @@
 | Допустимые зависимости | [DEPENDENCY_POLICY.md](docs/DEPENDENCY_POLICY.md) |
 | Сборки, CI и запуск | [BUILD_STRATEGY.md](docs/BUILD_STRATEGY.md) |
 | Архитектурные решения и согласования | [DECISIONS.md](docs/DECISIONS.md) |
+| Художественное направление и UI | [Индекс](docs/art/README.md) · [Новый порядок этапов](docs/art/ART_ROADMAP.md) |
 | Игровой объём и различия платформ | [M001_CONCEPT.md](docs/M001_CONCEPT.md) · [M001_PLATFORMS.md](docs/M001_PLATFORMS.md) |
 | Правила работы с репозиторием | [AGENTS.md](AGENTS.md) |
 
