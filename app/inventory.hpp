@@ -64,12 +64,14 @@ public:
     static constexpr unsigned maxDepth = 4;
     Inventory();
     static Inventory sample();
+    static std::optional<Inventory> restore(std::span<const Item> items, Revision revision, ItemId nextId);
 
     std::span<const Item> items() const noexcept { return items_; }
     std::span<const Grid> grids() const noexcept { return grids_; }
     const Item* get(ItemId id) const noexcept;
     const Grid* grid(GridId id) const noexcept;
     Revision revision() const noexcept { return revision_; }
+    ItemId nextId() const noexcept { return nextId_; }
     int footprintWidth(const Item& item) const noexcept;
     int footprintHeight(const Item& item) const noexcept;
     const Item* at(GridId grid, int x, int y) const noexcept;

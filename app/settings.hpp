@@ -11,6 +11,8 @@ struct Settings {
 
 class SettingsSession {
 public:
+    static bool valid(Settings settings) noexcept;
+    void restore(Settings settings);
     void open();
     void cycleInterface();
     void cycleText();

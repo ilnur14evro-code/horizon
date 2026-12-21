@@ -5,6 +5,7 @@
 #include <array>
 #include <cmath>
 #include <string>
+#include <utility>
 
 namespace horizon::app {
 namespace {
@@ -34,6 +35,50 @@ void drawButton(ui::Canvas& canvas, const ui::Input& input, const ui::Button& bu
 
 } // namespace
 
+UiScreen::UiScreen(std::filesystem::path profilePath) : store_(std::move(profilePath)) {
+    auto loaded = store_.load();
+    if (loaded.profile) {
+        inventory_.restore(std::move(loaded.profile->inventory));
+        settings_.restore(loaded.profile->settings);
+        if (loaded.status == LoadError::recovered) {
+            saveNotice_ = "КОПИЯ ВОССТАНОВЛЕНА";
+            needsSave_ = true;
+            writeProfile();
+        }
+    } else if (loaded.status == LoadError::missing) {
+        needsSave_ = true;
+        writeProfile();
+    } else {
+        writable_ = false;
+        saveNotice_ = "ПРОФИЛЬ НЕДОСТУПЕН";
+    }
+}
+
+bool UiScreen::writeProfile() {
+    if (!writable_) return false;
+    if (!store_.write({inventory_.inventory(),settings_.applied()})) {
+        saveNotice_ = "ОШИБКА ЗАПИСИ ПРОФИЛЯ";
+        return false;
+    }
+    needsSave_ = false;
+    if (saveNotice_ != "КОПИЯ ВОССТАНОВЛЕНА") saveNotice_ = {};
+    return true;
+}
+
+bool UiScreen::event(ui::Event event) {
+    const auto revision = inventory_.inventory().revision();
+    const auto applied = settings_.applied();
+    if (!writable_ && menu_.page() == Page::character && !menu_.confirmingExit()
+        && event.kind != ui::EventKind::back && event.kind != ui::EventKind::cancel) return false;
+    const bool quit = applyEvent(event);
+    if (revision != inventory_.inventory().revision() || applied != settings_.applied()) {
+        needsSave_ = true;
+        writeProfile();
+    }
+    if (quit && needsSave_ && !writeProfile()) return false;
+    return quit;
+}
+
 void UiScreen::metrics(float dpiScale, ui::Insets insets, float textScale) {
     const float newScale = std::isfinite(dpiScale) ? std::clamp(dpiScale, 0.5f, 5.0f) : scale_;
     const float newTextScale = std::isfinite(textScale) ? std::clamp(textScale, 0.8f, 2.0f) : textScale_;
@@ -47,7 +92,7 @@ void UiScreen::metrics(float dpiScale, ui::Insets insets, float textScale) {
     insets_ = insets;
 }
 
-bool UiScreen::event(ui::Event event) {
+bool UiScreen::applyEvent(ui::Event event) {
     const bool character = menu_.page() == Page::character && !menu_.confirmingExit();
     if (character && inventory_.pointer(event)) return false;
     const auto action = input_.apply(event);
@@ -84,6 +129,7 @@ bool UiScreen::event(ui::Event event) {
         }
     }
 
+    if (command == Command::character && !writable_) return false;
     const auto result = menu_.dispatch(command);
     if (command == Command::settings && result == MenuResult::changed) settings_.open();
     if (result == MenuResult::changed) {
@@ -213,6 +259,12 @@ void UiScreen::paint(ui::Canvas& canvas, Rect viewport) {
         input_.setButtons(buttons, id(Command::stay));
         drawButton(canvas,input_,buttons[0],"ВЕРНУТЬСЯ",scale_,pixel);
         drawButton(canvas,input_,buttons[1],"ВЫЙТИ ИЗ ИГРЫ",scale_,pixel);
+    }
+    if (!saveNotice_.empty()) {
+        const float noticePixel = std::max(1.0f,std::round(scale_));
+        const Rect notice{safe.x+8*scale_,safe.y+safe.height-16*scale_,std::max(0.0f,safe.width-16*scale_),16*scale_};
+        (void)canvas.quad(notice,background,safe);
+        ui::drawText(canvas,saveNotice_,notice,noticePixel,text,true);
     }
 }
 

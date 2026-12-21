@@ -206,7 +206,11 @@ private:
         if (!looper || !choreographer) {
             throw std::runtime_error("Android frame scheduler unavailable");
         }
-        horizon::app::UiScreen ui;
+        std::filesystem::path profile;
+        if (activity_->internalDataPath && activity_->internalDataPath[0] != '\0') {
+            profile = std::filesystem::path(activity_->internalDataPath) / "profile.hzn";
+        }
+        horizon::app::UiScreen ui(profile);
         auto renderer = horizon::createVulkanRenderer(
             {VK_KHR_ANDROID_SURFACE_EXTENSION_NAME, surface, extent, &ui, horizon::app::UiScreen::render}, log);
         horizon::Engine engine(*renderer, log);

@@ -15,6 +15,7 @@ public:
     bool pointer(ui::Event event);
     bool command(ui::ControlId id);
     bool back();
+    void restore(Inventory inventory);
     const Inventory& inventory() const noexcept { return inventory_; }
     bool modal() const noexcept { return dialog_ != Dialog::none; }
     void cancel();

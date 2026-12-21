@@ -56,6 +56,24 @@ Inventory Inventory::sample() {
     return inventory;
 }
 
+std::optional<Inventory> Inventory::restore(std::span<const Item> items, Revision revision, ItemId nextId) {
+    if (items.size() > maxItems || !revision || revision == std::numeric_limits<Revision>::max()
+        || !nextId || nextId >= std::numeric_limits<ItemId>::max()-firstNested) return std::nullopt;
+    Inventory result;
+    result.revision_ = revision;
+    result.nextId_ = nextId;
+    for (const auto& item : items) {
+        const auto* t = type(item.type);
+        if (!t || !item.id || item.id >= nextId || result.get(item.id)
+            || !item.quantity || item.quantity > t->stackLimit
+            || (item.pinned && item.position.grid != stashGrid)) return std::nullopt;
+        result.items_.push_back(item);
+        if (container(t->kind)) result.grids_.push_back({firstNested+item.id,item.id,4,4,{}});
+    }
+    if (result.checkTree() != TransferError::none) return std::nullopt;
+    return result;
+}
+
 const Item* Inventory::get(ItemId id) const noexcept {
     const auto item = std::find_if(items_.begin(),items_.end(),[id](const Item& i){ return i.id == id; });
     return item != items_.end() ? &*item : nullptr;
