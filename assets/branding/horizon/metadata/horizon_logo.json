@@ -1,0 +1,115 @@
+{
+  "id": "branding.horizon.logo",
+  "version": "D3.7",
+  "owner_approval": "approved",
+  "source": {
+    "path": "assets/branding/horizon/source/horizon_logo_d37_original.png",
+    "purpose": "approved_original",
+    "width": 2172,
+    "height": 724,
+    "aspect_ratio": "2172:724",
+    "format": "PNG",
+    "pixel_format": "RGBA8",
+    "color_space": null,
+    "working_color_space": "sRGB",
+    "color_space_embedded": false,
+    "alpha": "straight",
+    "bytes": 1149640,
+    "sha256": "0de06bca336f9f6f26743f816f96104261c935dab88f6557c4505036a8e78424"
+  },
+  "production": [
+    {
+      "path": "assets/branding/horizon/production/horizon_logo_master.png",
+      "purpose": "production_master",
+      "width": 2135,
+      "height": 387,
+      "aspect_ratio": "2135:387",
+      "format": "PNG",
+      "pixel_format": "RGBA8",
+      "color_space": null,
+      "working_color_space": "sRGB",
+      "color_space_embedded": false,
+      "alpha": "straight",
+      "bytes": 1015754,
+      "sha256": "6b43c8414735cc4e172236f244f9ea7075394374d305c81a31c480955b074423"
+    },
+    {
+      "path": "assets/branding/horizon/production/horizon_logo_2048.png",
+      "purpose": "production_2048",
+      "width": 2048,
+      "height": 371,
+      "aspect_ratio": "2048:371",
+      "format": "PNG",
+      "pixel_format": "RGBA8",
+      "color_space": "sRGB",
+      "working_color_space": "sRGB",
+      "color_space_embedded": true,
+      "alpha": "straight",
+      "bytes": 998366,
+      "sha256": "7308f5c73f8269abf2bc7132b20a09d1fe395d2dc4d4b3ebac52dd40269a8242"
+    },
+    {
+      "path": "assets/branding/horizon/production/horizon_logo_1024.png",
+      "purpose": "production_1024",
+      "width": 1024,
+      "height": 186,
+      "aspect_ratio": "1024:186",
+      "format": "PNG",
+      "pixel_format": "RGBA8",
+      "color_space": "sRGB",
+      "working_color_space": "sRGB",
+      "color_space_embedded": true,
+      "alpha": "straight",
+      "bytes": 265829,
+      "sha256": "a6ef9190e9c0a77014a2662ff02219faa4eb9d0244798fbe7e222ef275728d12"
+    },
+    {
+      "path": "assets/branding/horizon/production/horizon_logo_512.png",
+      "purpose": "production_512",
+      "width": 512,
+      "height": 93,
+      "aspect_ratio": "512:93",
+      "format": "PNG",
+      "pixel_format": "RGBA8",
+      "color_space": "sRGB",
+      "working_color_space": "sRGB",
+      "color_space_embedded": true,
+      "alpha": "straight",
+      "bytes": 73922,
+      "sha256": "e5946b716d0b985659ba1d53218b3b68e657b380ca0a1ab6c5faaca6b66e9d03"
+    },
+    {
+      "path": "assets/branding/horizon/production/horizon_logo_256.png",
+      "purpose": "production_256",
+      "width": 256,
+      "height": 46,
+      "aspect_ratio": "256:46",
+      "format": "PNG",
+      "pixel_format": "RGBA8",
+      "color_space": "sRGB",
+      "working_color_space": "sRGB",
+      "color_space_embedded": true,
+      "alpha": "straight",
+      "bytes": 20704,
+      "sha256": "09738e08b00b7cee6ac930fd0e8d6b28f0dab1c188be3f89a3f38ad7ef171d45"
+    }
+  ],
+  "preprocessing": {
+    "source_crop_box_xyxy": [
+      31,
+      190,
+      2142,
+      553
+    ],
+    "transparent_padding_px": 12,
+    "removed_background_pixels": 20237,
+    "rule": "alpha 1/255 farther than 4 px from any alpha >= 2/255",
+    "resize": "Lanczos, premultiplied alpha, linearized from untagged source assuming sRGB"
+  },
+  "runtime_policy": {
+    "source_in_build": false,
+    "qa_sheet_in_build": false,
+    "allowed_category": "production",
+    "packaging_status": "not_integrated"
+  }
+}
