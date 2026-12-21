@@ -64,8 +64,11 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
         return DefWindowProcW(window, message, wParam, lParam);
     }
     using horizon::ui::EventKind;
+    const auto dispatch = [&](horizon::ui::Event event) {
+        if (state->ui.event(event)) PostQuitMessage(0);
+    };
     const auto mouse = [&](EventKind kind) {
-        state->ui.event({kind, 0, static_cast<float>(GET_X_LPARAM(lParam)), static_cast<float>(GET_Y_LPARAM(lParam))});
+        dispatch({kind, 0, static_cast<float>(GET_X_LPARAM(lParam)), static_cast<float>(GET_Y_LPARAM(lParam))});
     };
     switch (message) {
     case WM_MOUSEMOVE: {
@@ -110,7 +113,7 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
             case VK_UP: state->ui.event({EventKind::previous}); return 0;
             case VK_DOWN: state->ui.event({EventKind::next}); return 0;
             case VK_SPACE:
-            case VK_RETURN: state->ui.event({EventKind::activate}); return 0;
+            case VK_RETURN: dispatch({EventKind::activate}); return 0;
             case VK_ESCAPE: state->ui.event({EventKind::back}); return 0;
             default: break;
             }
@@ -148,8 +151,8 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
         return 0;
     }
     case WM_CLOSE:
-        // Leave the HWND valid until the engine has destroyed its Vulkan surface.
-        PostQuitMessage(0);
+        // Confirmation posts WM_QUIT and keeps the HWND valid until Vulkan teardown.
+        state->ui.requestClose();
         return 0;
     case WM_DESTROY:
         state->engine.setWindow(nullptr);
