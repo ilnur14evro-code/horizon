@@ -12,5 +12,7 @@ ENG-001 проверяется по наличию документов, отн�
 ## ENG-002
 
 - Версия 0.0.1. Рабочие параметры перед публичным выпуском — Android 10+ ARM64, `com.ilnur14evro.horizon`, Windows 11 x64. APK использует временную debug-подпись.
-- Локальная проверка охватывает переносимое ядро. Состояние компиляции и пакетов публикуется в [GitHub Actions](https://github.com/ilnur14evro-code/horizon/actions/workflows/build.yml).
+- Проверены локальный CTest и кросс-сборка Android ARM64 через CMake/NDK. Локальная проверка APK подтвердила подпись, манифест, ABI и выравнивание на 16 КБ.
+- [GitHub Actions](https://github.com/ilnur14evro-code/horizon/actions/runs/50784710579) для `33f46a1` завершился успешно. Android ARM64 собран Gradle и прошёл проверку ZIP, debug-подписи, application ID, API 29, ABI и выравнивания. Windows собран MSVC x64, CTest прошёл, EXE проверен и извлечён из ZIP без изменений. Portable CTest на Linux прошёл.
+- Артефакты запуска — [HORIZON-Android-arm64-debug.apk](https://github.com/ilnur14evro-code/horizon/actions/runs/50784710579/artifacts/17431266043) и [HORIZON-Windows-x64.zip](https://github.com/ilnur14evro-code/horizon/actions/runs/50784710579/artifacts/17430219565).
 - Для полной приёмки нужны запуски на физическом Android и ПК. Порядок скачивания и чек-лист — в [TEST_BUILD.md](TEST_BUILD.md).
