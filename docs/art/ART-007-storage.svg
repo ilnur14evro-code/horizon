@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="495" viewBox="0 0 1100 495" role="img" aria-labelledby="title">
+<title id="title">Два режима компоновки экипировки и схрона</title><rect x="0" y="0" width="1100" height="495" fill="#111416" stroke="none" opacity="1"/>
+<text x="28" y="38" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="26" text-anchor="start">Снаряжение · СХРОН</text>
+<text x="28" y="69" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">Широкий режим</text>
+<text x="674" y="69" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">Компактный сенсорный режим</text>
+<rect x="28" y="85" width="622" height="390" fill="#191D20" stroke="#474E52" opacity="1"/>
+<text x="44" y="119" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="15" text-anchor="start">‹ Назад</text>
+<text x="634" y="119" fill="#92999D" font-family="system-ui,sans-serif" font-size="15" text-anchor="end">СНАРЯЖЕНИЕ</text>
+<rect x="44" y="151" width="139" height="262" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="56" y="178" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">ЭКИПИРОВКА</text>
+<rect x="53" y="205" width="121" height="27" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<text x="60" y="224" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="11" text-anchor="start">Голова</text>
+<rect x="53" y="238" width="121" height="27" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<text x="60" y="257" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="11" text-anchor="start">Бронежилет</text>
+<rect x="53" y="271" width="121" height="27" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<text x="60" y="290" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="11" text-anchor="start">Разгрузка</text>
+<rect x="53" y="304" width="121" height="27" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<text x="60" y="323" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="11" text-anchor="start">Рюкзак</text>
+<rect x="195" y="151" width="181" height="262" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="207" y="178" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">КАРМАНЫ</text>
+<text x="207" y="221" fill="#92999D" font-family="system-ui,sans-serif" font-size="12" text-anchor="start">4 свободных</text>
+<rect x="388" y="151" width="246" height="262" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="400" y="178" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">СХРОН</text>
+<rect x="397" y="205" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="419.8" y="205" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="442.6" y="205" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="465.4" y="205" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="488.2" y="205" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="511" y="205" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="533.8" y="205" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="556.6" y="205" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="579.4" y="205" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="602.2" y="205" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="397" y="229" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="419.8" y="229" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="442.6" y="229" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="465.4" y="229" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="488.2" y="229" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="511" y="229" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="533.8" y="229" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="556.6" y="229" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="579.4" y="229" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="602.2" y="229" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="397" y="253" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="419.8" y="253" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="442.6" y="253" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="465.4" y="253" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="488.2" y="253" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="511" y="253" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="533.8" y="253" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="556.6" y="253" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="579.4" y="253" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="602.2" y="253" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="397" y="277" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="419.8" y="277" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="442.6" y="277" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="465.4" y="277" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="488.2" y="277" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="511" y="277" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="533.8" y="277" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="556.6" y="277" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="579.4" y="277" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="602.2" y="277" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="397" y="301" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="419.8" y="301" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="442.6" y="301" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="465.4" y="301" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="488.2" y="301" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="511" y="301" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="533.8" y="301" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="556.6" y="301" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="579.4" y="301" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="602.2" y="301" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="397" y="325" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="419.8" y="325" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="442.6" y="325" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="465.4" y="325" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="488.2" y="325" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="511" y="325" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="533.8" y="325" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="556.6" y="325" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="579.4" y="325" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="602.2" y="325" width="21.8" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="397" y="205" width="44.6" height="47" fill="#5E5143" stroke="#B99A70" opacity="1"/>
+<text x="402" y="223" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="10" text-anchor="start">Кейс</text>
+<rect x="44" y="426" width="590" height="35" fill="#111416" stroke="#474E52" opacity="1"/>
+<text x="56" y="448" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="12" text-anchor="start">Кейс · Переместить   /   Повернуть   /   Отмена</text>
+<rect x="674" y="85" width="398" height="390" fill="#191D20" stroke="#474E52" opacity="1"/>
+<text x="690" y="119" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="15" text-anchor="start">‹ Назад</text>
+<text x="1056" y="119" fill="#92999D" font-family="system-ui,sans-serif" font-size="15" text-anchor="end">СНАРЯЖЕНИЕ</text>
+<rect x="690" y="151" width="161" height="262" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="702" y="178" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">ЭКИП. / ИНВЕНТ.</text>
+<rect x="699" y="205" width="143" height="27" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<text x="706" y="224" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="11" text-anchor="start">Голова</text>
+<rect x="699" y="238" width="143" height="27" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<text x="706" y="257" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="11" text-anchor="start">Бронежилет</text>
+<rect x="699" y="271" width="143" height="27" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<text x="706" y="290" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="11" text-anchor="start">Разгрузка</text>
+<rect x="699" y="304" width="143" height="27" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<text x="706" y="323" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="11" text-anchor="start">Рюкзак</text>
+
+
+<rect x="863" y="151" width="193" height="262" fill="#24292D" stroke="#474E52" opacity="1"/>
+<text x="875" y="178" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">СХРОН</text>
+<rect x="872" y="205" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="889.5" y="205" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="907" y="205" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="924.5" y="205" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="942" y="205" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="959.5" y="205" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="977" y="205" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="994.5" y="205" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1012" y="205" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1029.5" y="205" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="872" y="229" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="889.5" y="229" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="907" y="229" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="924.5" y="229" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="942" y="229" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="959.5" y="229" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="977" y="229" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="994.5" y="229" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1012" y="229" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1029.5" y="229" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="872" y="253" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="889.5" y="253" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="907" y="253" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="924.5" y="253" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="942" y="253" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="959.5" y="253" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="977" y="253" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="994.5" y="253" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1012" y="253" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1029.5" y="253" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="872" y="277" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="889.5" y="277" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="907" y="277" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="924.5" y="277" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="942" y="277" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="959.5" y="277" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="977" y="277" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="994.5" y="277" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1012" y="277" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1029.5" y="277" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="872" y="301" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="889.5" y="301" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="907" y="301" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="924.5" y="301" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="942" y="301" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="959.5" y="301" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="977" y="301" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="994.5" y="301" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1012" y="301" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1029.5" y="301" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="872" y="325" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="889.5" y="325" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="907" y="325" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="924.5" y="325" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="942" y="325" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="959.5" y="325" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="977" y="325" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="994.5" y="325" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1012" y="325" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="1029.5" y="325" width="16.5" height="23" fill="#2D3337" stroke="#474E52" opacity="1"/>
+<rect x="872" y="205" width="34" height="47" fill="#5E5143" stroke="#B99A70" opacity="1"/>
+<text x="877" y="223" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="10" text-anchor="start">Кейс</text>
+<rect x="690" y="426" width="366" height="35" fill="#111416" stroke="#474E52" opacity="1"/>
+<text x="702" y="448" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="12" text-anchor="start">Переместить    Повернуть    Отмена</text>
+</svg>
