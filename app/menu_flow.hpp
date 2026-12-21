@@ -4,8 +4,8 @@
 
 namespace horizon::app {
 
-enum class Page { main, raid, character };
-enum class Command : std::uint32_t { raid = 1, character, exit, back, stay, quit };
+enum class Page { main, raid, character, settings };
+enum class Command : std::uint32_t { raid = 1, character, exit, back, stay, quit, settings, scaleUi, scaleText, motion, defaults, apply, discard };
 enum class MenuResult { unchanged, changed, quit };
 
 class MenuFlow {

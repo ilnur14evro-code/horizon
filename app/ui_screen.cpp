@@ -19,10 +19,12 @@ constexpr Color text{0.760f, 0.745f, 0.701f, 1.0f};
 constexpr Color brass{0.485f, 0.323f, 0.162f, 1.0f};
 
 void drawButton(ui::Canvas& canvas, const ui::Input& input, const ui::Button& button,
-                std::string_view title, float scale, float pixel) {
+                std::string_view title, float scale, float pixel, float focusOpacity = 1) {
     const bool highlighted = button.id == input.focused() || button.id == input.hovered();
     if (highlighted || button.id == input.pressed()) {
-        (void)canvas.quad(button.rect, button.id == input.pressed() ? background : panel, button.clip);
+        auto fill = button.id == input.pressed() ? background : panel;
+        if (button.id == input.focused()) fill.alpha = 0.6f + 0.4f * focusOpacity;
+        (void)canvas.quad(button.rect, fill, button.clip);
         (void)canvas.quad({button.rect.x, button.rect.y, 2*scale, button.rect.height}, brass, button.clip);
     }
     const auto label = ui::intersection(button.rect, button.clip);
@@ -47,12 +49,39 @@ void UiScreen::metrics(float dpiScale, ui::Insets insets, float textScale) {
 
 bool UiScreen::event(ui::Event event) {
     const auto action = input_.apply(event);
-    MenuResult result = MenuResult::unchanged;
-    if (action.kind == ui::ActionKind::back) {
-        result = menu_.dispatch(Command::back);
-    } else if (action.kind == ui::ActionKind::activate) {
-        result = menu_.dispatch(static_cast<Command>(action.id));
+    if (action.kind != ui::ActionKind::back && action.kind != ui::ActionKind::activate) return false;
+    const auto command = action.kind == ui::ActionKind::back ? Command::back : static_cast<Command>(action.id);
+    if (menu_.page() == Page::settings && !menu_.confirmingExit()) {
+        if (discardSettings_) {
+            if (command == Command::discard) {
+                settings_.discard();
+                menu_.dispatch(Command::back);
+            } else if (command != Command::stay && command != Command::back) {
+                return false;
+            }
+            discardSettings_ = false;
+            input_.setButtons({});
+            return false;
+        }
+        switch (command) {
+        case Command::scaleUi: settings_.cycleInterface(); return false;
+        case Command::scaleText: settings_.cycleText(); return false;
+        case Command::motion: settings_.toggleMotion(); return false;
+        case Command::defaults: settings_.defaults(); return false;
+        case Command::apply: settings_.apply(); return false;
+        case Command::back:
+            if (settings_.dirty()) {
+                discardSettings_ = true;
+                input_.setButtons({});
+                return false;
+            }
+            break;
+        default: break;
+        }
     }
+
+    const auto result = menu_.dispatch(command);
+    if (command == Command::settings && result == MenuResult::changed) settings_.open();
     if (result == MenuResult::changed) input_.setButtons({});
     return result == MenuResult::quit;
 }
@@ -65,9 +94,19 @@ void UiScreen::requestClose() {
 void UiScreen::paint(ui::Canvas& canvas, Rect viewport) {
     const Rect safe = ui::safeArea(viewport, insets_);
     (void)canvas.quad(viewport, background, viewport);
-    const float pixel = std::max(1.0f, std::round(scale_ * textScale_ * 2));
-    const float row = std::max(48*scale_, 17*pixel);
+    const auto& values = menu_.page() == Page::settings ? settings_.draft() : settings_.applied();
+    const float unit = scale_ * static_cast<float>(values.interfacePercent) / 100;
+    const float requestedPixel = std::round(scale_ * textScale_ * static_cast<float>(values.textPercent) / 50);
+    const float pixel = std::max(1.0f,std::min(requestedPixel,std::floor(safe.width/82)));
+    const float row = std::max(48*scale_, std::min(std::max(48*unit,17*pixel),(safe.height-16*scale_)/3));
     const float gap = 8*scale_;
+    const auto now = std::chrono::steady_clock::now();
+    if (animatedFocus_ != input_.focused()) {
+        animatedFocus_ = input_.focused();
+        focusChange_ = now;
+    }
+    const float fade = values.reducedMotion ? 1.0f : std::clamp(
+        std::chrono::duration<float>(now-focusChange_).count()/0.12f,0.0f,1.0f);
     const float width = std::min(safe.width - 16*scale_, 460*scale_);
     if (width <= 0 || safe.height <= 0) {
         input_.setButtons({});
@@ -81,15 +120,61 @@ void UiScreen::paint(ui::Canvas& canvas, Rect viewport) {
         const float headingY = std::max(safe.y, std::min(safe.y+safe.height*0.17f-4*headingPixel, y-9*headingPixel));
         ui::drawText(canvas, "HORIZON", ui::intersection({x,headingY,width,8*headingPixel},safe),
                      headingPixel,text,true);
-        const std::array<ui::Button, 3> buttons{{
+        const float settingsWidth = std::min(176*scale_, width);
+        const auto corner = Rect{safe.x+safe.width-settingsWidth-8*scale_,safe.y+safe.height-48*scale_,settingsWidth,48*scale_};
+        const Rect settingsHit = corner.y > y+group ? corner
+            : Rect{x+width-std::min(settingsWidth,width/2),safe.y,std::min(settingsWidth,width/2),48*scale_};
+        const std::array<ui::Button, 4> buttons{{
             {id(Command::raid),{x,y,width,row},safe},
             {id(Command::character),{x,y+row+gap,width,row},safe},
             {id(Command::exit),{x,y+2*(row+gap),width,row},safe},
+            {id(Command::settings),settingsHit,safe},
         }};
         if (!menu_.confirmingExit()) input_.setButtons(buttons, id(menu_.preferredFocus()));
-        drawButton(canvas, input_, buttons[0], "ВЫХОД В РЕЙД", scale_, pixel);
-        drawButton(canvas, input_, buttons[1], "ПЕРСОНАЖ", scale_, pixel);
-        drawButton(canvas, input_, buttons[2], "ВЫХОД ИЗ ИГРЫ", scale_, pixel);
+        drawButton(canvas, input_, buttons[0], "ВЫХОД В РЕЙД", scale_, pixel, fade);
+        drawButton(canvas, input_, buttons[1], "ПЕРСОНАЖ", scale_, pixel, fade);
+        drawButton(canvas, input_, buttons[2], "ВЫХОД ИЗ ИГРЫ", scale_, pixel, fade);
+        drawButton(canvas, input_, buttons[3], "НАСТРОЙКИ", scale_, std::max(1.0f,std::round(scale_)), fade);
+    } else if (menu_.page() == Page::settings) {
+        const float width2 = std::min(safe.width - 16*scale_, 720*scale_);
+        const float left = safe.x+(safe.width-width2)/2;
+        const float column = (width2-gap)/2;
+        const float buttonHeight = std::max(48*scale_, std::min(17*pixel,70*scale_));
+        const float top = safe.y + 44*scale_;
+        ui::drawText(canvas, settings_.dirty() ? "НАСТРОЙКИ / ЧЕРНОВИК" : "НАСТРОЙКИ",
+                     ui::intersection({left,safe.y+10*scale_,width2,32*scale_},safe),pixel,text,true);
+        const std::array<ui::Button, 6> buttons{{
+            {id(Command::scaleUi),{left,top,column,buttonHeight},safe},
+            {id(Command::scaleText),{left+column+gap,top,column,buttonHeight},safe},
+            {id(Command::motion),{left,top+buttonHeight+gap,column,buttonHeight},safe},
+            {id(Command::defaults),{left+column+gap,top+buttonHeight+gap,column,buttonHeight},safe},
+            {id(Command::back),{left,top+2*(buttonHeight+gap),column,buttonHeight},safe},
+            {id(Command::apply),{left+column+gap,top+2*(buttonHeight+gap),column,buttonHeight},safe},
+        }};
+        if (!menu_.confirmingExit() && !discardSettings_) input_.setButtons(buttons,id(Command::back));
+        const auto small = std::max(1.0f, std::min(pixel,std::floor(column/82)));
+        drawButton(canvas,input_,buttons[0],"МАСШТАБ: "+std::to_string(values.interfacePercent)+"%",scale_,small,fade);
+        drawButton(canvas,input_,buttons[1],"ТЕКСТ: "+std::to_string(values.textPercent)+"%",scale_,small,fade);
+        drawButton(canvas,input_,buttons[2],values.reducedMotion?"АНИМАЦИЯ: МЕНЬШЕ":"АНИМАЦИЯ: ОБЫЧНО",scale_,small,fade);
+        drawButton(canvas,input_,buttons[3],"ПО УМОЛЧАНИЮ",scale_,small,fade);
+        drawButton(canvas,input_,buttons[4],"НАЗАД",scale_,small,fade);
+        drawButton(canvas,input_,buttons[5],"ПРИМЕНИТЬ",scale_,small,fade);
+        ui::drawText(canvas,"3D И ЗВУК НЕДОСТУПНЫ",ui::intersection({left,top+3*(buttonHeight+gap),width2,32*scale_},safe),
+                     small,text,true);
+        if (discardSettings_ && !menu_.confirmingExit()) {
+            (void)canvas.quad(viewport,{0,0,0,0.55f},viewport);
+            const Rect card{left,top,width2,2*buttonHeight+gap};
+            (void)canvas.quad(card,panel,safe);
+            ui::drawText(canvas,"ОТМЕНИТЬ ИЗМЕНЕНИЯ?",ui::intersection({left,top+8*scale_,width2,buttonHeight},safe),
+                         small,text,true);
+            const std::array<ui::Button, 2> choices{{
+                {id(Command::stay),{left,top+buttonHeight,column,buttonHeight},safe},
+                {id(Command::discard),{left+column+gap,top+buttonHeight,column,buttonHeight},safe},
+            }};
+            input_.setButtons(choices,id(Command::stay));
+            drawButton(canvas,input_,choices[0],"ОСТАТЬСЯ",scale_,small);
+            drawButton(canvas,input_,choices[1],"ОТМЕНИТЬ",scale_,small);
+        }
     } else {
         const bool raid = menu_.page() == Page::raid;
         const Rect copy = ui::intersection({x,y,width,row*2},safe);

@@ -2,6 +2,9 @@
 
 #include "ui_input.hpp"
 #include "menu_flow.hpp"
+#include "settings.hpp"
+
+#include <chrono>
 
 namespace horizon::app {
 
@@ -19,6 +22,10 @@ private:
     float scale_ = 1;
     float textScale_ = 1;
     MenuFlow menu_;
+    SettingsSession settings_;
+    bool discardSettings_ = false;
+    ui::ControlId animatedFocus_ = 0;
+    std::chrono::steady_clock::time_point focusChange_{};
 };
 
 } // namespace horizon::app

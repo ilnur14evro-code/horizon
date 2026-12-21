@@ -24,6 +24,11 @@ MenuResult MenuFlow::dispatch(Command command) {
         }
         return MenuResult::changed;
     }
+    if (page_ == Page::main && command == Command::settings) {
+        focus_ = command;
+        page_ = Page::settings;
+        return MenuResult::changed;
+    }
     if (page_ == Page::main && command == Command::raid) {
         focus_ = command;
         page_ = Page::raid;
