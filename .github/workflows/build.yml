@@ -61,8 +61,9 @@ jobs:
             android/gradle/wrapper/gradle-wrapper.properties
       - name: Install Android toolchain
         run: |
-          sdkmanager --licenses < <(yes) > /dev/null
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdkmanager" --licenses < <(yes) > /dev/null
+          "$sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
       - name: Build debug APK
         working-directory: android
         run: ./gradlew --no-daemon :app:assembleDebug
