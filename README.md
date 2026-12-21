@@ -13,7 +13,8 @@
 | Допустимые зависимости | [DEPENDENCY_POLICY.md](docs/DEPENDENCY_POLICY.md) |
 | Сборки, CI и запуск | [BUILD_STRATEGY.md](docs/BUILD_STRATEGY.md) |
 | Архитектурные решения и согласования | [DECISIONS.md](docs/DECISIONS.md) |
-| Художественное направление и UI | [Индекс](docs/art/README.md) · [Новый порядок этапов](docs/art/ART_ROADMAP.md) |
+| Художественное направление | [Индекс](docs/art/README.md) · [Порядок этапов](docs/art/ART_ROADMAP.md) |
+| Пользовательский интерфейс | [Спецификация ART-006A](docs/ui/UI_INDEX.md) |
 | Игровой объём и различия платформ | [M001_CONCEPT.md](docs/M001_CONCEPT.md) · [M001_PLATFORMS.md](docs/M001_PLATFORMS.md) |
 | Правила работы с репозиторием | [AGENTS.md](AGENTS.md) |
 
