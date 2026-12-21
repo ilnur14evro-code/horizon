@@ -10,6 +10,8 @@ on:
       - 'VERSION'
       - 'cmake/**'
       - 'engine/**'
+      - 'shaders/**'
+      - 'scripts/compile_canvas_shaders.py'
       - 'platform/**'
       - 'android/**'
       - 'tests/**'
@@ -22,6 +24,8 @@ on:
       - 'VERSION'
       - 'cmake/**'
       - 'engine/**'
+      - 'shaders/**'
+      - 'scripts/compile_canvas_shaders.py'
       - 'platform/**'
       - 'android/**'
       - 'tests/**'
@@ -70,6 +74,8 @@ jobs:
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           "$sdkmanager" --licenses < <(yes) > /dev/null
           "$sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - name: Validate embedded 2D shaders
+        run: python3 scripts/compile_canvas_shaders.py "$ANDROID_HOME/ndk/27.2.12479018/shader-tools/linux-x86_64" --check
       - name: Build debug APK
         working-directory: android
         run: ./gradlew --no-daemon :app:assembleDebug

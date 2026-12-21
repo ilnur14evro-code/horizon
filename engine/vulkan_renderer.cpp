@@ -1,6 +1,8 @@
 #include "vulkan_renderer.hpp"
 #include "vulkan_swapchain.hpp"
 #include "horizon_version.h"
+#include "canvas.hpp"
+#include "canvas_shaders.hpp"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -124,7 +126,7 @@ private:
     F(vkEnumeratePhysicalDevices) F(vkGetPhysicalDeviceProperties) F(vkGetPhysicalDeviceFeatures2) \
     F(vkEnumerateDeviceExtensionProperties) F(vkGetPhysicalDeviceQueueFamilyProperties) \
     F(vkGetPhysicalDeviceSurfaceSupportKHR) F(vkGetPhysicalDeviceSurfaceCapabilitiesKHR) \
-    F(vkGetPhysicalDeviceSurfaceFormatsKHR) F(vkCreateDevice)
+    F(vkGetPhysicalDeviceSurfaceFormatsKHR) F(vkCreateDevice) F(vkGetPhysicalDeviceMemoryProperties)
 
 #define HORIZON_DEVICE_FUNCTIONS(F) \
     F(vkDestroyDevice) F(vkDeviceWaitIdle) F(vkGetDeviceQueue) F(vkCreateSwapchainKHR) \
@@ -134,7 +136,16 @@ private:
     F(vkAllocateCommandBuffers) F(vkResetCommandBuffer) F(vkBeginCommandBuffer) F(vkEndCommandBuffer) \
     F(vkCmdBeginRenderPass) F(vkCmdEndRenderPass) F(vkCreateSemaphore) F(vkDestroySemaphore) \
     F(vkCreateFence) F(vkDestroyFence) F(vkGetFenceStatus) F(vkWaitForFences) F(vkResetFences) \
-    F(vkQueueSubmit) F(vkQueuePresentKHR)
+    F(vkQueueSubmit) F(vkQueuePresentKHR) \
+    F(vkCreateBuffer) F(vkDestroyBuffer) F(vkGetBufferMemoryRequirements) F(vkAllocateMemory) \
+    F(vkFreeMemory) F(vkBindBufferMemory) F(vkMapMemory) F(vkUnmapMemory) \
+    F(vkCreateImage) F(vkDestroyImage) F(vkGetImageMemoryRequirements) F(vkBindImageMemory) \
+    F(vkCreateSampler) F(vkDestroySampler) F(vkCreateDescriptorSetLayout) F(vkDestroyDescriptorSetLayout) \
+    F(vkCreatePipelineLayout) F(vkDestroyPipelineLayout) F(vkCreateDescriptorPool) F(vkDestroyDescriptorPool) \
+    F(vkAllocateDescriptorSets) F(vkUpdateDescriptorSets) F(vkCreateShaderModule) F(vkDestroyShaderModule) \
+    F(vkCreateGraphicsPipelines) F(vkDestroyPipeline) F(vkCmdPipelineBarrier) F(vkCmdCopyBufferToImage) \
+    F(vkCmdBindPipeline) F(vkCmdSetViewport) F(vkCmdSetScissor) F(vkCmdBindVertexBuffers) \
+    F(vkCmdBindDescriptorSets) F(vkCmdDraw)
 
 struct InstanceFunctions {
 #define DECLARE(name) PFN_##name name = nullptr;
@@ -161,7 +172,14 @@ struct DeviceCandidate {
     int score;
 };
 
+struct CanvasBuffer {
+    VkBuffer handle = VK_NULL_HANDLE;
+    VkDeviceMemory memory = VK_NULL_HANDLE;
+    void* mapped = nullptr;
+};
+
 struct Frame {
+    CanvasBuffer vertices;
     VkCommandBuffer commands = VK_NULL_HANDLE;
     VkSemaphore available = VK_NULL_HANDLE;
     VkFence completed = VK_NULL_HANDLE;
@@ -199,6 +217,29 @@ private:
     VkResult waitForSwapchain() noexcept;
     void destroySwapchain() noexcept;
     void detach() noexcept;
+    uint32_t memoryType(uint32_t bits, VkMemoryPropertyFlags flags) const;
+    void createCanvasBuffer(CanvasBuffer& buffer, VkDeviceSize size, VkBufferUsageFlags usage);
+    void destroyCanvasBuffer(CanvasBuffer& buffer) noexcept;
+    void createCanvasResources();
+    void createCanvasPipeline(VkFormat format);
+    void uploadCanvasAtlas(VkCommandBuffer commands);
+    void recordCanvas(Frame& frame);
+    void destroyCanvasResources() noexcept;
+
+    ui::Canvas canvas_;
+    CanvasBuffer atlasUpload_;
+    VkImage atlas_ = VK_NULL_HANDLE;
+    VkDeviceMemory atlasMemory_ = VK_NULL_HANDLE;
+    VkImageView atlasView_ = VK_NULL_HANDLE;
+    VkSampler atlasSampler_ = VK_NULL_HANDLE;
+    VkDescriptorSetLayout canvasSetLayout_ = VK_NULL_HANDLE;
+    VkDescriptorPool canvasPool_ = VK_NULL_HANDLE;
+    VkDescriptorSet canvasSet_ = VK_NULL_HANDLE;
+    VkPipelineLayout canvasLayout_ = VK_NULL_HANDLE;
+    VkPipeline canvasPipeline_ = VK_NULL_HANDLE;
+    VkDeviceSize canvasAllocationBytes_ = 0;
+    uint64_t canvasFrames_ = 0;
+    bool atlasUploaded_ = false;
 
     SurfaceHooks hooks_;
     Log log_;
@@ -445,6 +486,7 @@ void VulkanRenderer::createDevice() {
     dev_.vkGetDeviceQueue(device_, families_.graphics, 0, &graphics_);
     dev_.vkGetDeviceQueue(device_, families_.present, 0, &present_);
     createFrameResources();
+    createCanvasResources();
     log_(LogLevel::info, best->properties.deviceName);
     log_(LogLevel::info, presentFences_ ? "Swapchain retirement uses present fences"
                                         : "Swapchain retirement uses Vulkan 1.1 baseline");
@@ -539,6 +581,7 @@ bool VulkanRenderer::createSwapchain(VkExtent2D pixels) {
     extent_ = extent;
     clear_ = swapchain::clearColor(format->format);
     createRenderPass(format->format);
+    createCanvasPipeline(format->format);
     images_.resize(images.size());
 
     const auto semaphore = info<VkSemaphoreCreateInfo>(VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO);
@@ -606,6 +649,10 @@ void VulkanRenderer::record(Frame& frame, const SwapImage& image) {
     begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
     check(dev_.vkBeginCommandBuffer(frame.commands, &begin), "vkBeginCommandBuffer");
 
+    if (!atlasUploaded_) {
+        uploadCanvasAtlas(frame.commands);
+    }
+
     auto pass = info<VkRenderPassBeginInfo>(VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO);
     pass.renderPass = renderPass_;
     pass.framebuffer = image.framebuffer;
@@ -613,6 +660,7 @@ void VulkanRenderer::record(Frame& frame, const SwapImage& image) {
     pass.clearValueCount = 1;
     pass.pClearValues = &clear_;
     dev_.vkCmdBeginRenderPass(frame.commands, &pass, VK_SUBPASS_CONTENTS_INLINE);
+    recordCanvas(frame);
     dev_.vkCmdEndRenderPass(frame.commands);
     check(dev_.vkEndCommandBuffer(frame.commands), "vkEndCommandBuffer");
 }
@@ -657,6 +705,7 @@ FrameResult VulkanRenderer::renderFrame() {
     check(dev_.vkResetFences(device_, 1, &frame.completed), "Reset submit fence");
     check(dev_.vkQueueSubmit(graphics_, 1, &submit, frame.completed), "vkQueueSubmit");
     frame.submitPending = true;
+    atlasUploaded_ = true;
 
     auto fence = info<VkSwapchainPresentFenceInfoEXT>(VK_STRUCTURE_TYPE_SWAPCHAIN_PRESENT_FENCE_INFO_EXT);
     fence.swapchainCount = 1;
@@ -773,6 +822,10 @@ void VulkanRenderer::destroySwapchain() noexcept {
         dev_.vkDestroyImageView(device_, image.view, nullptr);
     }
     images_.clear();
+    if (canvasPipeline_) {
+        dev_.vkDestroyPipeline(device_, canvasPipeline_, nullptr);
+        canvasPipeline_ = VK_NULL_HANDLE;
+    }
     dev_.vkDestroyRenderPass(device_, renderPass_, nullptr);
     dev_.vkDestroySwapchainKHR(device_, swapchain_, nullptr);
     renderPass_ = VK_NULL_HANDLE;
@@ -785,6 +838,7 @@ void VulkanRenderer::detach() noexcept {
             log_(LogLevel::warning, "Vulkan swapchain wait failed during teardown");
         }
         destroySwapchain();
+        destroyCanvasResources();
         for (auto& frame : frames_) {
             if (frame.presented) {
                 dev_.vkDestroyFence(device_, frame.presented, nullptr);
@@ -813,6 +867,8 @@ void VulkanRenderer::detach() noexcept {
     }
     recreate_ = true;
 }
+
+#include "vulkan_canvas.inc"
 
 VulkanRenderer::~VulkanRenderer() {
     detach();
