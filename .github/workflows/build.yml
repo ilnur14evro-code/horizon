@@ -1,0 +1,141 @@
+name: HORIZON builds
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build.yml'
+      - 'CMakeLists.txt'
+      - 'CMakePresets.json'
+      - 'engine/**'
+      - 'platform/**'
+      - 'android/**'
+      - 'tests/**'
+  pull_request:
+    paths:
+      - '.github/workflows/build.yml'
+      - 'CMakeLists.txt'
+      - 'CMakePresets.json'
+      - 'engine/**'
+      - 'platform/**'
+      - 'android/**'
+      - 'tests/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: horizon-builds-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host:
+    name: Portable CTest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - run: |
+          cmake --preset host
+          cmake --build --preset host --parallel
+          ctest --preset host
+
+  android:
+    name: Android ARM64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle
+            android/gradle/wrapper/gradle-wrapper.properties
+      - name: Install Android toolchain
+        run: |
+          sdkmanager --licenses < <(yes) > /dev/null
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon :app:assembleDebug
+      - name: Verify and package APK
+        run: |
+          mkdir -p dist
+          apk=dist/HORIZON-Android-arm64-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$apk"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          unzip -tq "$apk"
+          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/zipalign" -c -P 16 4 "$apk"
+          badging=$("$tools/aapt" dump badging "$apk")
+          grep -F "package: name='com.ilnur14evro.horizon' versionCode='1' versionName='0.0.1'" <<< "$badging"
+          grep -Fx "sdkVersion:'29'" <<< "$badging"
+          grep -Fx "native-code: 'arm64-v8a'" <<< "$badging"
+          test "$(unzip -Z1 "$apk" 'lib/*/*.so')" = 'lib/arm64-v8a/libhorizon.so'
+          printf 'APK built and verified for arm64-v8a at `%s`.\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: HORIZON-Android-arm64-debug
+          path: dist/HORIZON-Android-arm64-debug.apk
+          if-no-files-found: error
+          compression-level: 0
+
+  windows:
+    name: Windows x64
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          repository: KhronosGroup/Vulkan-Headers
+          ref: 29f979ee5aa58b7b005f805ea8df7a855c39ff37
+          path: .ci/Vulkan-Headers
+          persist-credentials: false
+      - name: Build and test Windows x64
+        shell: pwsh
+        run: |
+          cmake --preset windows-x64 "-DHORIZON_VULKAN_HEADERS=$pwd/.ci/Vulkan-Headers/include"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build --preset windows-x64 --parallel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --preset windows-x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify and package Windows executable
+        shell: pwsh
+        run: |
+          $exe = 'out/windows-x64/RelWithDebInfo/HORIZON.exe'
+          if (!(Test-Path $exe -PathType Leaf)) { throw "Missing $exe" }
+          $vswhere = "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe"
+          $dumpbin = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find 'VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe' | Select-Object -First 1
+          if (!$dumpbin) { throw 'MSVC dumpbin was not found' }
+          $headers = & $dumpbin /headers $exe
+          if ($LASTEXITCODE -ne 0 -or !($headers -match '8664 machine \(x64\)')) { throw 'Executable is not x64' }
+          $imports = & $dumpbin /dependents $exe
+          if ($LASTEXITCODE -ne 0 -or ($imports -match '(?i)VCRUNTIME|MSVCP|ucrtbased|vulkan-1\.dll')) {
+            throw 'Unexpected dynamic runtime dependency'
+          }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          "HORIZON 0.0.1 Windows x64, commit $env:GITHUB_SHA" | Set-Content dist/BUILD-INFO.txt
+          Compress-Archive -LiteralPath $exe,dist/BUILD-INFO.txt -DestinationPath dist/HORIZON-Windows-x64.zip
+          Expand-Archive -LiteralPath dist/HORIZON-Windows-x64.zip -DestinationPath dist/verified
+          if ((Get-FileHash $exe).Hash -ne (Get-FileHash dist/verified/HORIZON.exe).Hash) {
+            throw 'Executable did not survive the archive round trip'
+          }
+          "Windows x64 ZIP built and verified at $env:GITHUB_SHA." | Out-File $env:GITHUB_STEP_SUMMARY -Append
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: HORIZON-Windows-x64
+          path: dist/HORIZON-Windows-x64.zip
+          if-no-files-found: error
+          compression-level: 0

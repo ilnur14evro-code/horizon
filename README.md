@@ -15,3 +15,5 @@
 | Архитектурные решения и согласования | [DECISIONS.md](docs/DECISIONS.md) |
 | Игровой объём и различия платформ | [M001_CONCEPT.md](docs/M001_CONCEPT.md) · [M001_PLATFORMS.md](docs/M001_PLATFORMS.md) |
 | Правила работы с репозиторием | [AGENTS.md](AGENTS.md) |
+
+[Скачать тестовые сборки и проверить запуск](docs/TEST_BUILD.md).
