@@ -2,6 +2,7 @@
 #include "vulkan_swapchain.hpp"
 #include "horizon_version.h"
 #include "canvas.hpp"
+#include "ui_text.hpp"
 #include "canvas_shaders.hpp"
 
 #ifdef _WIN32
