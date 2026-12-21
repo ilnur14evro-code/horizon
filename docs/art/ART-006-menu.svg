@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="480" viewBox="0 0 1040 480" role="img" aria-labelledby="title">
+<title id="title">Два варианта композиции главного меню</title><rect x="0" y="0" width="1040" height="480" fill="#111416" stroke="none" opacity="1"/>
+<text x="32" y="42" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="26" text-anchor="start">Главное меню HORIZON</text>
+<text x="32" y="72" fill="#92999D" font-family="system-ui,sans-serif" font-size="15" text-anchor="start">Оформление поверх фонового арта · техническое сравнение</text>
+<text x="32" y="108" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">A · Локальная полоса</text>
+<rect x="32" y="123" width="472" height="278" fill="#30373B" stroke="#474E52" opacity="1"/>
+<path d="M32 295.36l103.84 -58.379999999999995 127.44000000000001 33.36 80.24000000000001 -38.92 160.48000000000002 41.699999999999996V401H32Z" fill="#252C30"/>
+<text x="268" y="170" fill="#92999D" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">Место знака D3.7</text>
+
+
+
+<text x="268" y="239.76000000000002" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="17" text-anchor="middle">ВЫХОД В РЕЙД</text>
+<rect x="150" y="259.22" width="236" height="33.36" fill="#111416" stroke="none" opacity="0.88"/>
+<rect x="150" y="259.22" width="3" height="33.36" fill="#B99A70" stroke="none" opacity="1"/>
+<text x="268" y="281.46000000000004" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="17" text-anchor="middle">ПЕРСОНАЖ</text>
+
+
+<text x="268" y="323.16" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="17" text-anchor="middle">ВЫХОД ИЗ ИГРЫ</text>
+<text x="488" y="387" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end">Настройки</text>
+<text x="536" y="108" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">B · Панель за группой</text>
+<rect x="536" y="123" width="472" height="278" fill="#30373B" stroke="#474E52" opacity="1"/>
+<path d="M536 295.36l103.84 -58.379999999999995 127.44000000000001 33.36 80.24000000000001 -38.92 160.48000000000002 41.699999999999996V401H536Z" fill="#252C30"/>
+<text x="772" y="170" fill="#92999D" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">Место знака D3.7</text>
+<rect x="647" y="211.96" width="250" height="139" fill="#111416" stroke="none" opacity="0.77"/>
+
+
+<text x="772" y="239.76000000000002" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="17" text-anchor="middle">ВЫХОД В РЕЙД</text>
+<rect x="654" y="259.22" width="236" height="33.36" fill="#111416" stroke="none" opacity="0.88"/>
+<rect x="654" y="259.22" width="3" height="33.36" fill="#B99A70" stroke="none" opacity="1"/>
+<text x="772" y="281.46000000000004" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="17" text-anchor="middle">ПЕРСОНАЖ</text>
+
+
+<text x="772" y="323.16" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="17" text-anchor="middle">ВЫХОД ИЗ ИГРЫ</text>
+<text x="992" y="387" fill="#E2E0DA" font-family="system-ui,sans-serif" font-size="13" text-anchor="end">Настройки</text>
+<text x="32" y="447" fill="#92999D" font-family="system-ui,sans-serif" font-size="14" text-anchor="start">Цвет, порядок команд и положение фокуса одинаковы в обоих вариантах.</text>
+</svg>
