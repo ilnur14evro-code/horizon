@@ -3,6 +3,7 @@
 #include "ui_input.hpp"
 #include "menu_flow.hpp"
 #include "settings.hpp"
+#include "inventory_screen.hpp"
 
 #include <chrono>
 
@@ -23,6 +24,7 @@ private:
     float textScale_ = 1;
     MenuFlow menu_;
     SettingsSession settings_;
+    InventoryScreen inventory_;
     bool discardSettings_ = false;
     ui::ControlId animatedFocus_ = 0;
     std::chrono::steady_clock::time_point focusChange_{};

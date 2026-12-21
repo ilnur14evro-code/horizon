@@ -79,6 +79,7 @@ public:
     TransferError split(ItemId id, unsigned quantity, Position position, Revision revision);
     TransferError merge(ItemId source, ItemId destination, unsigned quantity, Revision revision);
     TransferError quickMove(ItemId id, GridId target, Revision revision);
+    TransferError sort(GridId grid, Revision revision);
     TransferError setPinned(ItemId id, bool pinned, Revision revision);
     TransferError setFavorite(ItemId id, bool favorite, Revision revision);
     TransferError erase(ItemId id, Revision revision);

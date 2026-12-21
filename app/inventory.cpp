@@ -235,6 +235,44 @@ TransferError Inventory::quickMove(ItemId id, GridId target, Revision revision) 
     return TransferError::none;
 }
 
+TransferError Inventory::sort(GridId target, Revision revision) {
+    if (revision != revision_) return TransferError::stale;
+    const auto* destination = grid(target);
+    if (!destination) return TransferError::missing;
+    if (destination->accepts) return TransferError::category;
+    std::vector<Item> pending;
+    auto draft = *this;
+    for (const auto& item : items_) {
+        if (item.position.grid == target && !item.pinned) {
+            pending.push_back(item);
+        }
+    }
+    std::erase_if(draft.items_,[target](const Item& item){ return item.position.grid == target && !item.pinned; });
+    std::sort(pending.begin(),pending.end(),[](const Item& a,const Item& b){
+        if (a.type != b.type) return a.type < b.type;
+        return a.id < b.id;
+    });
+    for (auto item : pending) {
+        bool placed = false;
+        for (int y=0;y<destination->height && !placed;++y) {
+            for (int x=0;x<destination->width && !placed;++x) {
+                const Position p{target,x,y,item.position.rotated};
+                if (draft.placement(item,p,0) == TransferError::none) {
+                    item.position = p;
+                    draft.items_.push_back(item);
+                    placed = true;
+                }
+            }
+        }
+        if (!placed) return TransferError::full;
+    }
+    const auto valid = draft.checkTree();
+    if (valid != TransferError::none) return valid;
+    draft.changed();
+    *this = std::move(draft);
+    return TransferError::none;
+}
+
 TransferError Inventory::setPinned(ItemId id, bool pinned, Revision revision) {
     if (revision != revision_) return TransferError::stale;
     auto* item = writable(id);

@@ -48,7 +48,11 @@ void UiScreen::metrics(float dpiScale, ui::Insets insets, float textScale) {
 }
 
 bool UiScreen::event(ui::Event event) {
+    const bool character = menu_.page() == Page::character && !menu_.confirmingExit();
+    if (character && inventory_.pointer(event)) return false;
     const auto action = input_.apply(event);
+    if (character && ((action.kind == ui::ActionKind::back && inventory_.back()) ||
+        (action.kind == ui::ActionKind::activate && inventory_.command(action.id)))) return false;
     if (action.kind != ui::ActionKind::back && action.kind != ui::ActionKind::activate) return false;
     const auto command = action.kind == ui::ActionKind::back ? Command::back : static_cast<Command>(action.id);
     if (menu_.page() == Page::settings && !menu_.confirmingExit()) {
@@ -82,12 +86,16 @@ bool UiScreen::event(ui::Event event) {
 
     const auto result = menu_.dispatch(command);
     if (command == Command::settings && result == MenuResult::changed) settings_.open();
-    if (result == MenuResult::changed) input_.setButtons({});
+    if (result == MenuResult::changed) {
+        input_.setButtons({});
+        if (menu_.page() != Page::character) inventory_.cancel();
+    }
     return result == MenuResult::quit;
 }
 
 void UiScreen::requestClose() {
     input_.apply({ui::EventKind::cancel});
+    inventory_.cancel();
     if (menu_.dispatch(Command::exit) == MenuResult::changed) input_.setButtons({});
 }
 
@@ -175,6 +183,8 @@ void UiScreen::paint(ui::Canvas& canvas, Rect viewport) {
             drawButton(canvas,input_,choices[0],"ОСТАТЬСЯ",scale_,small);
             drawButton(canvas,input_,choices[1],"ОТМЕНИТЬ",scale_,small);
         }
+    } else if (menu_.page() == Page::character) {
+        if (!menu_.confirmingExit()) inventory_.paint(canvas,input_,safe,scale_,pixel);
     } else {
         const bool raid = menu_.page() == Page::raid;
         const Rect copy = ui::intersection({x,y,width,row*2},safe);
