@@ -15,6 +15,7 @@ on:
       - 'tests/**'
   pull_request:
     paths:
+      - 'docs/art/ART-00*.md'
       - '.github/workflows/build.yml'
       - 'CMakeLists.txt'
       - 'CMakePresets.json'
