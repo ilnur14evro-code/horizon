@@ -1,0 +1,668 @@
+{
+  "asset_id": "background.main_menu.last_light",
+  "title": "Last Light",
+  "title_ru": "Последний свет",
+  "version": "1.0",
+  "owner_art_status": "approved",
+  "aspect_ratio": "16:9",
+  "color_space": "embedded sRGB ICC copied from source",
+  "bits_per_channel": 8,
+  "source": {
+    "path": "assets/backgrounds/last_light/source/last_light_original.jpg",
+    "purpose": "Owner-approved archival JPEG JFIF, byte-identical; exclude from packaging",
+    "width": 1536,
+    "height": 864,
+    "format": "JPEG",
+    "mode": "RGB",
+    "bytes": 163224,
+    "sha256": "abe31baed9827537c8ce5412df73f0cb4e6440e69cf0c25b16d471e5a2bcabb3",
+    "rgb8_bytes": 3981312,
+    "rgba8_bytes": 5308416,
+    "rgba8_full_mip_bytes": 7077784,
+    "cpu_rgb8_plus_rgba8_bytes": 9289728,
+    "cpu_rgb8_plus_full_mip_bytes": 11059096
+  },
+  "production": [
+    {
+      "path": "assets/backgrounds/last_light/production/last_light_master.png",
+      "purpose": "Full-resolution master and high quality tier",
+      "width": 1536,
+      "height": 864,
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1294644,
+      "sha256": "7927717cf82e93812e67254f1699a85659c400692222e3177a593ef8f1daf0ce",
+      "rgb8_bytes": 3981312,
+      "rgba8_bytes": 5308416,
+      "rgba8_full_mip_bytes": 7077784,
+      "cpu_rgb8_plus_rgba8_bytes": 9289728,
+      "cpu_rgb8_plus_full_mip_bytes": 11059096
+    },
+    {
+      "path": "assets/backgrounds/last_light/production/last_light_1280.png",
+      "purpose": "Standard performance tier",
+      "width": 1280,
+      "height": 720,
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1063611,
+      "sha256": "6871e713014dfafbc318930b451738c1fa2dcc6514453d19ea5c2dda1ec0a9a8",
+      "rgb8_bytes": 2764800,
+      "rgba8_bytes": 3686400,
+      "rgba8_full_mip_bytes": 4915052,
+      "cpu_rgb8_plus_rgba8_bytes": 6451200,
+      "cpu_rgb8_plus_full_mip_bytes": 7679852
+    },
+    {
+      "path": "assets/backgrounds/last_light/production/last_light_960.png",
+      "purpose": "Memory-saving tier",
+      "width": 960,
+      "height": 540,
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 640852,
+      "sha256": "10573ec8e33e4d27e5012a538285642f9acbeb400d7537e161d71eebc3261550",
+      "rgb8_bytes": 1555200,
+      "rgba8_bytes": 2073600,
+      "rgba8_full_mip_bytes": 2764220,
+      "cpu_rgb8_plus_rgba8_bytes": 3628800,
+      "cpu_rgb8_plus_full_mip_bytes": 4319420
+    }
+  ],
+  "landmarks": {
+    "units": "normalized source xyxy; origin top left; approximate visual bounds",
+    "bounds": {
+      "character_body": [
+        0.08,
+        0.137,
+        0.307,
+        1.0
+      ],
+      "head": [
+        0.166,
+        0.137,
+        0.234,
+        0.26
+      ],
+      "backpack": [
+        0.107,
+        0.297,
+        0.234,
+        0.638
+      ],
+      "left_birches_main_trunks": [
+        0,
+        0,
+        0.15,
+        0.69
+      ],
+      "left_birches_outer_branches": [
+        0,
+        0,
+        0.28,
+        0.45
+      ],
+      "foreground_rocks": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "city": [
+        0.69,
+        0.53,
+        1,
+        0.75
+      ],
+      "industrial_complex": [
+        0.726,
+        0.482,
+        0.9,
+        0.616
+      ],
+      "sunset": [
+        0.79,
+        0.359,
+        1,
+        0.496
+      ],
+      "road": [
+        0.678,
+        0.646,
+        0.875,
+        0.891
+      ],
+      "quiet_logo_sky": [
+        0.33,
+        0.1,
+        0.67,
+        0.25
+      ],
+      "quiet_menu_center": [
+        0.35,
+        0.4,
+        0.65,
+        0.6
+      ]
+    }
+  },
+  "safe_area": {
+    "ui_relative_to": "platform safe rect after real insets",
+    "logo_center_xy": [
+      0.5,
+      0.17
+    ],
+    "menu_group_center_xy": [
+      0.5,
+      0.5
+    ],
+    "preview_menu_row_spacing_safe_h": 0.083,
+    "recommendation": "retain center naturally; never bake overlays into production art"
+  },
+  "crop_rules": {
+    "16:9": {
+      "policy": "cover",
+      "crop_xyxy": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "art_viewport_aspect": 1.7777777777777777,
+      "fill": "#111416"
+    },
+    "16:10": {
+      "policy": "cover",
+      "crop_xyxy": [
+        0.06,
+        0,
+        0.96,
+        1
+      ],
+      "art_viewport_aspect": 1.6,
+      "fill": "#111416"
+    },
+    "18:9": {
+      "policy": "cover",
+      "crop_xyxy": [
+        0,
+        0.055,
+        1,
+        0.943889
+      ],
+      "art_viewport_aspect": 2,
+      "fill": "#111416"
+    },
+    "19.5:9": {
+      "policy": "cover",
+      "crop_xyxy": [
+        0,
+        0.07,
+        1,
+        0.890513
+      ],
+      "art_viewport_aspect": 2.1666666666666665,
+      "fill": "#111416"
+    },
+    "20:9": {
+      "policy": "cover",
+      "crop_xyxy": [
+        0,
+        0.075,
+        1,
+        0.875
+      ],
+      "art_viewport_aspect": 2.2222222222222223,
+      "fill": "#111416"
+    },
+    "21:9": {
+      "policy": "cover",
+      "crop_xyxy": [
+        0,
+        0.085,
+        1,
+        0.846905
+      ],
+      "art_viewport_aspect": 2.3333333333333335,
+      "fill": "#111416"
+    },
+    "3440:1440": {
+      "policy": "cover",
+      "crop_xyxy": [
+        0,
+        0.085,
+        1,
+        0.829186
+      ],
+      "art_viewport_aspect": 2.388888888888889,
+      "fill": "#111416"
+    },
+    "32:9": {
+      "policy": "capped_cover",
+      "crop_xyxy": [
+        0,
+        0.085,
+        1,
+        0.829186
+      ],
+      "art_viewport_aspect": 2.388888888888889,
+      "fill": "#111416"
+    },
+    "4:3": {
+      "policy": "contain",
+      "crop_xyxy": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "art_viewport_aspect": 1.7777777777777777,
+      "fill": "#111416"
+    }
+  },
+  "preview_validation": {
+    "windows_1920x1080": {
+      "target": [
+        1920,
+        1080
+      ],
+      "preview": [
+        960,
+        540
+      ],
+      "path": "docs/art/previews/last_light/windows_1920x1080.webp",
+      "crop_rule": "16:9",
+      "safe_insets_simulated": [
+        19,
+        16,
+        19,
+        16
+      ],
+      "contrast": {
+        "logo": {
+          "p05": 3.571,
+          "at_least_3_pct": 97.41,
+          "opaque_pixels": 10178
+        },
+        "raid": {
+          "background_y_p05": 0.04352,
+          "background_y_p95": 0.07303,
+          "contrast_min": 5.813,
+          "contrast_p05": 6.465,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 5.813
+        },
+        "character": {
+          "background_y_p05": 0.06789,
+          "background_y_p95": 0.12926,
+          "contrast_min": 3.871,
+          "contrast_p05": 4.437,
+          "black_scrim_linear_pct_worst": 18.5,
+          "contrast_if_primary_min": 3.871
+        },
+        "quit": {
+          "background_y_p05": 0.03285,
+          "background_y_p95": 0.09257,
+          "contrast_min": 4.978,
+          "contrast_p05": 5.579,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 4.978
+        },
+        "version": {
+          "background_y_p05": 0.00893,
+          "background_y_p95": 0.06792,
+          "contrast_min": 2.575,
+          "contrast_p05": 3.081,
+          "black_scrim_linear_pct_worst": 66.3,
+          "contrast_if_primary_min": 5.639
+        },
+        "service": {
+          "background_y_p05": 0.01303,
+          "background_y_p95": 0.06319,
+          "contrast_min": 2.273,
+          "contrast_p05": 3.21,
+          "black_scrim_linear_pct_worst": 72.0,
+          "contrast_if_primary_min": 4.977
+        }
+      }
+    },
+    "windows_2560x1440": {
+      "target": [
+        2560,
+        1440
+      ],
+      "preview": [
+        1280,
+        720
+      ],
+      "path": "docs/art/previews/last_light/windows_2560x1440.webp",
+      "crop_rule": "16:9",
+      "safe_insets_simulated": [
+        26,
+        22,
+        26,
+        22
+      ],
+      "contrast": {
+        "logo": {
+          "p05": 3.508,
+          "at_least_3_pct": 97.15,
+          "opaque_pixels": 18328
+        },
+        "raid": {
+          "background_y_p05": 0.04352,
+          "background_y_p95": 0.07382,
+          "contrast_min": 5.813,
+          "contrast_p05": 6.424,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 5.813
+        },
+        "character": {
+          "background_y_p05": 0.06413,
+          "background_y_p95": 0.12978,
+          "contrast_min": 3.812,
+          "contrast_p05": 4.425,
+          "black_scrim_linear_pct_worst": 20.1,
+          "contrast_if_primary_min": 3.812
+        },
+        "quit": {
+          "background_y_p05": 0.03285,
+          "background_y_p95": 0.09277,
+          "contrast_min": 5.082,
+          "contrast_p05": 5.571,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 5.082
+        },
+        "version": {
+          "background_y_p05": 0.009,
+          "background_y_p95": 0.07809,
+          "contrast_min": 2.331,
+          "contrast_p05": 2.836,
+          "black_scrim_linear_pct_worst": 71.0,
+          "contrast_if_primary_min": 5.104
+        },
+        "service": {
+          "background_y_p05": 0.01249,
+          "background_y_p95": 0.07282,
+          "contrast_min": 2.041,
+          "contrast_p05": 2.958,
+          "black_scrim_linear_pct_worst": 76.0,
+          "contrast_if_primary_min": 4.47
+        }
+      }
+    },
+    "windows_3440x1440": {
+      "target": [
+        3440,
+        1440
+      ],
+      "preview": [
+        860,
+        360
+      ],
+      "path": "docs/art/previews/last_light/windows_3440x1440.webp",
+      "crop_rule": "3440:1440",
+      "safe_insets_simulated": [
+        17,
+        11,
+        17,
+        11
+      ],
+      "contrast": {
+        "logo": {
+          "p05": 3.853,
+          "at_least_3_pct": 99.39,
+          "opaque_pixels": 6251
+        },
+        "raid": {
+          "background_y_p05": 0.03803,
+          "background_y_p95": 0.05259,
+          "contrast_min": 7.515,
+          "contrast_p05": 7.753,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 7.515
+        },
+        "character": {
+          "background_y_p05": 0.05554,
+          "background_y_p95": 0.08393,
+          "contrast_min": 5.325,
+          "contrast_p05": 5.939,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 5.325
+        },
+        "quit": {
+          "background_y_p05": 0.05048,
+          "background_y_p95": 0.1071,
+          "contrast_min": 4.432,
+          "contrast_p05": 5.063,
+          "black_scrim_linear_pct_worst": 2.1,
+          "contrast_if_primary_min": 4.432
+        },
+        "version": {
+          "background_y_p05": 0.013,
+          "background_y_p95": 0.05994,
+          "contrast_min": 3.146,
+          "contrast_p05": 3.305,
+          "black_scrim_linear_pct_worst": 53.1,
+          "contrast_if_primary_min": 6.889
+        },
+        "service": {
+          "background_y_p05": 0.018,
+          "background_y_p95": 0.10904,
+          "contrast_min": 1.704,
+          "contrast_p05": 2.285,
+          "black_scrim_linear_pct_worst": 81.2,
+          "contrast_if_primary_min": 3.73
+        }
+      }
+    },
+    "windows_5120x1440": {
+      "target": [
+        5120,
+        1440
+      ],
+      "preview": [
+        1280,
+        360
+      ],
+      "path": "docs/art/previews/last_light/windows_5120x1440.webp",
+      "crop_rule": "32:9",
+      "safe_insets_simulated": [
+        26,
+        11,
+        26,
+        11
+      ],
+      "contrast": {
+        "logo": {
+          "p05": 3.853,
+          "at_least_3_pct": 99.39,
+          "opaque_pixels": 6251
+        },
+        "raid": {
+          "background_y_p05": 0.03803,
+          "background_y_p95": 0.05259,
+          "contrast_min": 7.515,
+          "contrast_p05": 7.753,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 7.515
+        },
+        "character": {
+          "background_y_p05": 0.05554,
+          "background_y_p95": 0.08393,
+          "contrast_min": 5.325,
+          "contrast_p05": 5.939,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 5.325
+        },
+        "quit": {
+          "background_y_p05": 0.05048,
+          "background_y_p95": 0.1071,
+          "contrast_min": 4.432,
+          "contrast_p05": 5.063,
+          "black_scrim_linear_pct_worst": 2.1,
+          "contrast_if_primary_min": 4.432
+        },
+        "version": {
+          "background_y_p05": 0.00677,
+          "background_y_p95": 0.00677,
+          "contrast_min": 6.399,
+          "contrast_p05": 6.399,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 14.01
+        },
+        "service": {
+          "background_y_p05": 0.00677,
+          "background_y_p95": 0.00677,
+          "contrast_min": 6.399,
+          "contrast_p05": 6.399,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 14.01
+        }
+      }
+    },
+    "android_2400x1080": {
+      "target": [
+        2400,
+        1080
+      ],
+      "preview": [
+        1200,
+        540
+      ],
+      "path": "docs/art/previews/last_light/android_2400x1080.webp",
+      "crop_rule": "20:9",
+      "safe_insets_simulated": [
+        38,
+        19,
+        38,
+        19
+      ],
+      "contrast": {
+        "logo": {
+          "p05": 3.735,
+          "at_least_3_pct": 98.79,
+          "opaque_pixels": 13813
+        },
+        "raid": {
+          "background_y_p05": 0.04072,
+          "background_y_p95": 0.05751,
+          "contrast_min": 6.629,
+          "contrast_p05": 7.399,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 6.629
+        },
+        "character": {
+          "background_y_p05": 0.0707,
+          "background_y_p95": 0.09873,
+          "contrast_min": 5.119,
+          "contrast_p05": 5.348,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 5.119
+        },
+        "quit": {
+          "background_y_p05": 0.03707,
+          "background_y_p95": 0.11158,
+          "contrast_min": 4.6,
+          "contrast_p05": 4.923,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 4.6
+        },
+        "version": {
+          "background_y_p05": 0.00974,
+          "background_y_p95": 0.15696,
+          "contrast_min": 1.41,
+          "contrast_p05": 1.756,
+          "black_scrim_linear_pct_worst": 85.2,
+          "contrast_if_primary_min": 3.087
+        },
+        "service": {
+          "background_y_p05": 0.01958,
+          "background_y_p95": 0.1019,
+          "contrast_min": 1.703,
+          "contrast_p05": 2.392,
+          "black_scrim_linear_pct_worst": 81.2,
+          "contrast_if_primary_min": 3.728
+        }
+      }
+    },
+    "android_1600x720": {
+      "target": [
+        1600,
+        720
+      ],
+      "preview": [
+        800,
+        360
+      ],
+      "path": "docs/art/previews/last_light/android_1600x720.webp",
+      "crop_rule": "20:9",
+      "safe_insets_simulated": [
+        26,
+        13,
+        26,
+        13
+      ],
+      "contrast": {
+        "logo": {
+          "p05": 3.849,
+          "at_least_3_pct": 99.22,
+          "opaque_pixels": 6025
+        },
+        "raid": {
+          "background_y_p05": 0.04072,
+          "background_y_p95": 0.06093,
+          "contrast_min": 6.629,
+          "contrast_p05": 7.171,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 6.629
+        },
+        "character": {
+          "background_y_p05": 0.07382,
+          "background_y_p95": 0.10001,
+          "contrast_min": 5.214,
+          "contrast_p05": 5.302,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 5.214
+        },
+        "quit": {
+          "background_y_p05": 0.035,
+          "background_y_p95": 0.11112,
+          "contrast_min": 4.683,
+          "contrast_p05": 4.937,
+          "black_scrim_linear_pct_worst": 0,
+          "contrast_if_primary_min": 4.683
+        },
+        "version": {
+          "background_y_p05": 0.01621,
+          "background_y_p95": 0.14565,
+          "contrast_min": 1.703,
+          "contrast_p05": 1.857,
+          "black_scrim_linear_pct_worst": 81.2,
+          "contrast_if_primary_min": 3.729
+        },
+        "service": {
+          "background_y_p05": 0.02084,
+          "background_y_p95": 0.08634,
+          "contrast_min": 2.152,
+          "contrast_p05": 2.666,
+          "black_scrim_linear_pct_worst": 74.1,
+          "contrast_if_primary_min": 4.712
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Native resolution 1536x864; no extra horizontal content or HD/4K source detail",
+    "Rain, smoke, haze, window lighting and occlusion are already baked into the image"
+  ],
+  "shipping": {
+    "archive_and_previews": "exclude",
+    "select_one_production_tier": true,
+    "integration": "pending 2D renderer"
+  },
+  "parallax": {
+    "status": "deferred; one static layer only",
+    "design_doc": "docs/art/LAST_LIGHT_PARALLAX.md"
+  }
+}
