@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "scope": "ART-009 review",
+  "runtimePackaging": "pending",
+  "images": [
+    {
+      "path": "assets/backgrounds/last_light/production/last_light_1280.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1063611,
+      "sha256": "6871e713014dfafbc318930b451738c1fa2dcc6514453d19ea5c2dda1ec0a9a8",
+      "colorSpace": "sRGB",
+      "alpha": "opaque",
+      "format": "RGB8"
+    },
+    {
+      "path": "assets/backgrounds/last_light/production/last_light_960.png",
+      "width": 960,
+      "height": 540,
+      "bytes": 640852,
+      "sha256": "10573ec8e33e4d27e5012a538285642f9acbeb400d7537e161d71eebc3261550",
+      "colorSpace": "sRGB",
+      "alpha": "opaque",
+      "format": "RGB8"
+    },
+    {
+      "path": "assets/branding/horizon/production/horizon_logo_1024.png",
+      "width": 1024,
+      "height": 186,
+      "bytes": 265829,
+      "sha256": "a6ef9190e9c0a77014a2662ff02219faa4eb9d0244798fbe7e222ef275728d12",
+      "colorSpace": "sRGB",
+      "alpha": "straight",
+      "format": "RGBA8"
+    },
+    {
+      "path": "assets/branding/horizon/production/horizon_logo_512.png",
+      "width": 512,
+      "height": 93,
+      "bytes": 73922,
+      "sha256": "e5946b716d0b985659ba1d53218b3b68e657b380ca0a1ab6c5faaca6b66e9d03",
+      "colorSpace": "sRGB",
+      "alpha": "straight",
+      "format": "RGBA8"
+    }
+  ],
+  "profiles": {
+    "standard": {
+      "background": "assets/backgrounds/last_light/production/last_light_1280.png",
+      "logo": "assets/branding/horizon/production/horizon_logo_1024.png"
+    },
+    "memorySaving": {
+      "background": "assets/backgrounds/last_light/production/last_light_960.png",
+      "logo": "assets/branding/horizon/production/horizon_logo_512.png"
+    }
+  }
+}
