@@ -1,4 +1,6 @@
 #include "vulkan_renderer.hpp"
+#include "vulkan_swapchain.hpp"
+#include "horizon_version.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -9,9 +11,7 @@
 #include <algorithm>
 #include <array>
 #include <chrono>
-#include <cmath>
 #include <cstring>
-#include <limits>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -166,6 +166,7 @@ struct Frame {
     VkSemaphore available = VK_NULL_HANDLE;
     VkFence completed = VK_NULL_HANDLE;
     VkFence presented = VK_NULL_HANDLE;
+    bool submitPending = false;
     bool presentPending = false;
 };
 
@@ -174,35 +175,6 @@ struct SwapImage {
     VkFramebuffer framebuffer = VK_NULL_HANDLE;
     VkSemaphore readyToPresent = VK_NULL_HANDLE;
 };
-
-std::optional<VkSurfaceFormatKHR> chooseFormat(const std::vector<VkSurfaceFormatKHR>& formats) {
-    constexpr std::array preferred{
-        VK_FORMAT_B8G8R8A8_SRGB, VK_FORMAT_R8G8B8A8_SRGB, VK_FORMAT_A8B8G8R8_SRGB_PACK32,
-        VK_FORMAT_B8G8R8A8_UNORM, VK_FORMAT_R8G8B8A8_UNORM, VK_FORMAT_A8B8G8R8_UNORM_PACK32
-    };
-
-    for (const auto format : preferred) {
-        for (const auto& available : formats) {
-            if (available.colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR
-                && (available.format == format || available.format == VK_FORMAT_UNDEFINED)) {
-                return VkSurfaceFormatKHR{format, available.colorSpace};
-            }
-        }
-    }
-    return std::nullopt;
-}
-
-VkClearValue clearColor(VkFormat format) {
-    const bool srgb = format == VK_FORMAT_B8G8R8A8_SRGB || format == VK_FORMAT_R8G8B8A8_SRGB
-                      || format == VK_FORMAT_A8B8G8R8_SRGB_PACK32;
-    const auto channel = [srgb](int byte) {
-        const float color = static_cast<float>(byte) / 255.0f;
-        return srgb ? std::pow((color + 0.055f) / 1.055f, 2.4f) : color;
-    };
-    VkClearValue result{};
-    result.color = {{channel(0x26), channel(0x38), channel(0x4A), 1.0f}};
-    return result;
-}
 
 class VulkanRenderer final : public RenderBackend {
 public:
@@ -224,6 +196,7 @@ private:
     void createRenderPass(VkFormat format);
     void record(Frame& frame, const SwapImage& image);
     FrameResult renderFrame();
+    VkResult waitForSwapchain() noexcept;
     void destroySwapchain() noexcept;
     void detach() noexcept;
 
@@ -314,7 +287,7 @@ void VulkanRenderer::createInstance() {
 
     auto application = info<VkApplicationInfo>(VK_STRUCTURE_TYPE_APPLICATION_INFO);
     application.pApplicationName = "HORIZON";
-    application.applicationVersion = VK_MAKE_API_VERSION(0, 0, 0, 1);
+    application.applicationVersion = VK_MAKE_API_VERSION(0, HORIZON_VERSION_MAJOR, HORIZON_VERSION_MINOR, HORIZON_VERSION_PATCH);
     application.pEngineName = "HORIZON Engine";
     application.engineVersion = application.applicationVersion;
     application.apiVersion = VK_API_VERSION_1_1;
@@ -401,7 +374,7 @@ std::optional<DeviceCandidate> VulkanRenderer::examine(VkPhysicalDevice device) 
         return std::nullopt;
     }
     const auto queues = findQueues(device);
-    if (!queues || !chooseFormat(formats(device))) {
+    if (!queues || !swapchain::chooseFormat(formats(device))) {
         return std::nullopt;
     }
     VkSurfaceCapabilitiesKHR caps{};
@@ -509,15 +482,11 @@ bool VulkanRenderer::createSwapchain(VkExtent2D pixels) {
     VkSurfaceCapabilitiesKHR caps{};
     check(inst_.vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice_, surface_, &caps),
           "vkGetPhysicalDeviceSurfaceCapabilitiesKHR");
-    auto extent = caps.currentExtent;
-    if (extent.width == std::numeric_limits<uint32_t>::max()) {
-        extent.width = std::clamp(pixels.width, caps.minImageExtent.width, caps.maxImageExtent.width);
-        extent.height = std::clamp(pixels.height, caps.minImageExtent.height, caps.maxImageExtent.height);
-    }
+    const auto extent = swapchain::chooseExtent(caps, pixels);
     if (!extent.width || !extent.height) {
         return false;
     }
-    const auto format = chooseFormat(formats(physicalDevice_));
+    const auto format = swapchain::chooseFormat(formats(physicalDevice_));
     if (!format || !(caps.supportedUsageFlags & VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT)) {
         throw std::runtime_error("Surface no longer supports an SDR color attachment");
     }
@@ -531,14 +500,10 @@ bool VulkanRenderer::createSwapchain(VkExtent2D pixels) {
         throw std::runtime_error("No supported Vulkan surface alpha mode");
     }
 
-    destroySwapchain();
     const std::array families{families_.graphics, families_.present};
     auto create = info<VkSwapchainCreateInfoKHR>(VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR);
     create.surface = surface_;
-    create.minImageCount = std::max(caps.minImageCount, 3u);
-    if (caps.maxImageCount) {
-        create.minImageCount = std::min(create.minImageCount, caps.maxImageCount);
-    }
+    create.minImageCount = swapchain::imageCount(caps);
     create.imageFormat = format->format;
     create.imageColorSpace = format->colorSpace;
     create.imageExtent = extent;
@@ -554,7 +519,16 @@ bool VulkanRenderer::createSwapchain(VkExtent2D pixels) {
     create.compositeAlpha = *alpha;
     create.presentMode = VK_PRESENT_MODE_FIFO_KHR;
     create.clipped = VK_TRUE;
-    check(dev_.vkCreateSwapchainKHR(device_, &create, nullptr, &swapchain_), "vkCreateSwapchainKHR");
+    create.oldSwapchain = swapchain_;
+    if (swapchain_) {
+        check(waitForSwapchain(), "Wait for Vulkan swapchain");
+    }
+    VkSwapchainKHR replacement = VK_NULL_HANDLE;
+    const auto creation = dev_.vkCreateSwapchainKHR(device_, &create, nullptr, &replacement);
+    // Vulkan retires oldSwapchain even if creating its replacement fails.
+    destroySwapchain();
+    check(creation, "vkCreateSwapchainKHR");
+    swapchain_ = replacement;
 
     const auto images = enumerate<VkImage>([&](uint32_t* count, VkImage* values) {
         return dev_.vkGetSwapchainImagesKHR(device_, swapchain_, count, values);
@@ -563,7 +537,7 @@ bool VulkanRenderer::createSwapchain(VkExtent2D pixels) {
         throw std::runtime_error("Vulkan swapchain has no images");
     }
     extent_ = extent;
-    clear_ = clearColor(format->format);
+    clear_ = swapchain::clearColor(format->format);
     createRenderPass(format->format);
     images_.resize(images.size());
 
@@ -650,6 +624,7 @@ FrameResult VulkanRenderer::renderFrame() {
         return FrameResult::skipped;
     }
     check(completion, "Check submit fence");
+    frame.submitPending = false;
     if (frame.presentPending) {
         const VkResult presentation = dev_.vkGetFenceStatus(device_, frame.presented);
         if (presentation == VK_NOT_READY) {
@@ -681,6 +656,7 @@ FrameResult VulkanRenderer::renderFrame() {
     submit.pSignalSemaphores = &image.readyToPresent;
     check(dev_.vkResetFences(device_, 1, &frame.completed), "Reset submit fence");
     check(dev_.vkQueueSubmit(graphics_, 1, &submit, frame.completed), "vkQueueSubmit");
+    frame.submitPending = true;
 
     auto fence = info<VkSwapchainPresentFenceInfoEXT>(VK_STRUCTURE_TYPE_SWAPCHAIN_PRESENT_FENCE_INFO_EXT);
     fence.swapchainCount = 1;
@@ -696,10 +672,7 @@ FrameResult VulkanRenderer::renderFrame() {
     present.pSwapchains = &swapchain_;
     present.pImageIndices = &index;
     const VkResult result = dev_.vkQueuePresentKHR(present_, &present);
-    if (presentFences_) {
-        frame.presentPending = result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR
-                               || result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_ERROR_SURFACE_LOST_KHR;
-    }
+    frame.presentPending = presentFences_ && swapchain::presentWasQueued(result);
     frameIndex_ = (frameIndex_ + 1) % frameCount;
     if (result != VK_SUBOPTIMAL_KHR) {
         check(result, "vkQueuePresentKHR");
@@ -761,21 +734,38 @@ void VulkanRenderer::setWindow(void* window) noexcept {
     resize();
 }
 
+VkResult VulkanRenderer::waitForSwapchain() noexcept {
+    if (!presentFences_) {
+        // Vulkan 1.1 baseline has no fence for present completion.
+        return dev_.vkDeviceWaitIdle(device_);
+    }
+
+    std::array<VkFence, 2 * frameCount> pending{};
+    uint32_t count = 0;
+    for (const auto& frame : frames_) {
+        if (frame.submitPending) {
+            pending[count++] = frame.completed;
+        }
+        if (frame.presentPending) {
+            pending[count++] = frame.presented;
+        }
+    }
+    if (count != 0) {
+        const auto result = dev_.vkWaitForFences(device_, count, pending.data(), VK_TRUE, UINT64_MAX);
+        if (result != VK_SUCCESS) {
+            return result;
+        }
+    }
+    for (auto& frame : frames_) {
+        frame.submitPending = false;
+        frame.presentPending = false;
+    }
+    return VK_SUCCESS;
+}
+
 void VulkanRenderer::destroySwapchain() noexcept {
     if (!swapchain_) {
         return;
-    }
-    // Drain submissions on a surface change or shutdown, never on a steady-state frame.
-    const auto idle = dev_.vkDeviceWaitIdle(device_);
-    if (idle == VK_SUCCESS && presentFences_) {
-        for (auto& frame : frames_) {
-            if (frame.presentPending) {
-                if (dev_.vkWaitForFences(device_, 1, &frame.presented, VK_TRUE, UINT64_MAX) != VK_SUCCESS) {
-                    log_(LogLevel::warning, "Vulkan present fence wait failed during teardown");
-                }
-                frame.presentPending = false;
-            }
-        }
     }
     for (const auto& image : images_) {
         dev_.vkDestroySemaphore(device_, image.readyToPresent, nullptr);
@@ -791,6 +781,9 @@ void VulkanRenderer::destroySwapchain() noexcept {
 
 void VulkanRenderer::detach() noexcept {
     if (device_) {
+        if (swapchain_ && waitForSwapchain() != VK_SUCCESS) {
+            log_(LogLevel::warning, "Vulkan swapchain wait failed during teardown");
+        }
         destroySwapchain();
         for (auto& frame : frames_) {
             if (frame.presented) {

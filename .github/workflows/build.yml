@@ -7,6 +7,8 @@ on:
       - '.github/workflows/build.yml'
       - 'CMakeLists.txt'
       - 'CMakePresets.json'
+      - 'VERSION'
+      - 'cmake/**'
       - 'engine/**'
       - 'platform/**'
       - 'android/**'
@@ -16,6 +18,8 @@ on:
       - '.github/workflows/build.yml'
       - 'CMakeLists.txt'
       - 'CMakePresets.json'
+      - 'VERSION'
+      - 'cmake/**'
       - 'engine/**'
       - 'platform/**'
       - 'android/**'
@@ -38,8 +42,9 @@ jobs:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
         with:
           persist-credentials: false
-      - run: |
-          cmake --preset host
+      - name: Portable tests with ASan and UBSan
+        run: |
+          cmake --preset host -DHORIZON_SANITIZE=ON
           cmake --build --preset host --parallel
           ctest --preset host
 
@@ -51,14 +56,14 @@ jobs:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
         with:
           persist-credentials: false
-      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: gradle
-          cache-dependency-path: |
-            android/**/*.gradle
-            android/gradle/wrapper/gradle-wrapper.properties
+      - name: Verify the Gradle wrapper JAR
+        working-directory: android/gradle/wrapper
+        run: sha256sum --strict -c gradle-wrapper.jar.sha256
+      - name: Select the runner JDK 17
+        run: |
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          printf 'JAVA_HOME=%s\n' "$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          printf '%s/bin\n' "$JAVA_HOME_17_X64" >> "$GITHUB_PATH"
       - name: Install Android toolchain
         run: |
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
@@ -77,7 +82,8 @@ jobs:
           "$tools/apksigner" verify --verbose "$apk"
           "$tools/zipalign" -c -P 16 4 "$apk"
           badging=$("$tools/aapt" dump badging "$apk")
-          grep -F "package: name='com.ilnur14evro.horizon' versionCode='1' versionName='0.0.1'" <<< "$badging"
+          version=$(<VERSION)
+          grep -F "package: name='com.ilnur14evro.horizon' versionCode='1' versionName='$version'" <<< "$badging"
           grep -Fx "sdkVersion:'29'" <<< "$badging"
           grep -Fx "native-code: 'arm64-v8a'" <<< "$badging"
           test "$(unzip -Z1 "$apk" 'lib/*/*.so')" = 'lib/arm64-v8a/libhorizon.so'
@@ -106,7 +112,7 @@ jobs:
       - name: Build and test Windows x64
         shell: pwsh
         run: |
-          cmake --preset windows-x64 "-DHORIZON_VULKAN_HEADERS=$pwd/.ci/Vulkan-Headers/include"
+          cmake --preset windows-x64 -T v143 "-DCMAKE_SYSTEM_VERSION=10.0.26100.0" -DHORIZON_MSVC_ANALYZE=ON "-DHORIZON_VULKAN_HEADERS=$pwd/.ci/Vulkan-Headers/include"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --build --preset windows-x64 --parallel
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -127,7 +133,9 @@ jobs:
             throw 'Unexpected dynamic runtime dependency'
           }
           New-Item -ItemType Directory -Force dist | Out-Null
-          "HORIZON 0.0.1 Windows x64, commit $env:GITHUB_SHA" | Set-Content dist/BUILD-INFO.txt
+          $version = (Get-Content VERSION -Raw).Trim()
+          if ((Get-Item $exe).VersionInfo.ProductVersion -ne $version) { throw 'Incorrect EXE product version' }
+          "HORIZON $version Windows x64, commit $env:GITHUB_SHA" | Set-Content dist/BUILD-INFO.txt
           Compress-Archive -LiteralPath $exe,dist/BUILD-INFO.txt -DestinationPath dist/HORIZON-Windows-x64.zip
           Expand-Archive -LiteralPath dist/HORIZON-Windows-x64.zip -DestinationPath dist/verified
           if ((Get-FileHash $exe).Hash -ne (Get-FileHash dist/verified/HORIZON.exe).Hash) {

@@ -56,6 +56,11 @@ int main() {
         renderer.fail = true;
         check(engine.tick() == FrameResult::stopped && !engine.ready());
         check(engine.tick() == FrameResult::skipped && renderer.draws == 3);
+        renderer.fail = false;
+        engine.setWindow(&restoredWindow);
+        check(engine.tick() == FrameResult::skipped && renderer.draws == 3);
+        engine.setWindow(&firstWindow);
+        check(engine.ready() && engine.tick() == FrameResult::submitted && renderer.draws == 4);
     }
     check(renderer.attached == nullptr);
 }
