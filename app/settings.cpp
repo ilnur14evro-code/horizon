@@ -12,6 +12,15 @@ int nextScale(int current) {
 }
 } // namespace
 
+bool SettingsSession::valid(Settings value) noexcept {
+    const auto permitted = [](int v) { return v==100 || v==125 || v==150 || v==200; };
+    return permitted(value.interfacePercent) && permitted(value.textPercent);
+}
+
+void SettingsSession::restore(Settings value) {
+    if (valid(value)) draft_ = applied_ = value;
+}
+
 void SettingsSession::open() { draft_ = applied_; }
 void SettingsSession::cycleInterface() { draft_.interfacePercent = nextScale(draft_.interfacePercent); }
 void SettingsSession::cycleText() { draft_.textPercent = nextScale(draft_.textPercent); }

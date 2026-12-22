@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace horizon::app {
@@ -51,6 +52,15 @@ std::string_view reason(TransferError error) {
 }
 
 } // namespace
+
+void InventoryScreen::restore(Inventory inventory) {
+    cancel();
+    inventory_ = std::move(inventory);
+    stashView_ = stashGrid;
+    stashOffset_ = 0;
+    level_ = 0;
+    choose(0);
+}
 
 void InventoryScreen::choose(ItemId id) {
     const auto* item = inventory_.get(id);

@@ -8,6 +8,8 @@
 #include <chrono>
 #include <cstdio>
 #include <exception>
+#include <filesystem>
+#include <string>
 #include <string_view>
 
 namespace {
@@ -196,7 +198,17 @@ int eventLoop(horizon::Engine& engine) {
 
 int run(HINSTANCE instance, int show) {
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
-    horizon::app::UiScreen ui;
+    std::filesystem::path profile;
+    const DWORD required = GetEnvironmentVariableW(L"LOCALAPPDATA",nullptr,0);
+    if (required) {
+        std::wstring path(required,L'\0');
+        const auto written = GetEnvironmentVariableW(L"LOCALAPPDATA",path.data(),required);
+        if (written && written < required) {
+            path.resize(written);
+            profile = std::filesystem::path(path) / L"HORIZON" / L"profile.hzn";
+        }
+    }
+    horizon::app::UiScreen ui(profile);
     auto renderer = horizon::createVulkanRenderer(
         {VK_KHR_WIN32_SURFACE_EXTENSION_NAME, surface, extent, &ui, horizon::app::UiScreen::render}, log);
     horizon::Engine engine(*renderer, log);
